@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Shows scroll-animated content when JavaScript is unavailable. */
+@custom-variant noscript (@media (scripting: none));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply border-t-4 border-navy bg-white font-sans text-regular leading-body text-body;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply leading-heading font-semibold text-heading;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: --spacing(6);
+}
+
+@utility bg-service-banner {
+  background-image: var(--gradient-service-banner);
+}
+
+@utility bg-info-card {
+  background-image: var(--gradient-info-card);
+}
+
+@utility grid-cols-banner {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+@utility grid-cols-sub-service {
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+@utility grid-cols-contact {
+  grid-template-columns: 1fr 1.35fr;
+}
+
+@utility grid-cols-footer {
+  grid-template-columns: 1.25fr 0.85fr 1fr;
+}
+
+/* Slanted gold corner on the home hero photo. */
+@utility clip-slant {
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+
+/* Renders a decorative numeral from `data-number` without adding it to the document text. */
+@utility content-number {
+  &::before {
+    content: attr(data-number);
+  }
+}
+
+@utility animation-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+@utility border-hairline {
+  border-style: solid;
+  border-width: 1.5px;
+}

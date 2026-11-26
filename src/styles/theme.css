@@ -1,0 +1,186 @@
+/*
+ * THE THEME: the single source of truth for design.
+ * `static` makes every token available as a CSS variable at runtime.
+ */
+@theme static {
+  /* ---------- Brand palette ---------- */
+  --color-navy: #121f40;
+  --color-navy-light: #1a2a55;
+  --color-blue: #2d4fcb;
+  --color-blue-dark: #2340ae;
+  --color-blue-deep: #1d3384;
+  --color-blue-night: #14244f;
+  --color-blue-soft: #e8edfc;
+  --color-blue-ring: #e8eefc;
+  --color-gold: #f6c955;
+  --color-gold-dark: #edb935;
+
+  /* ---------- Neutrals ---------- */
+  --color-white: #ffffff;
+  --color-bg-soft: #f6f8fc;
+  --color-bg-banner: #f8fafd;
+  --color-input: #f5f7fc;
+  --color-line: #e6eaf3;
+  --color-line-soft: #eef1f7;
+  --color-separator: #c5cbd9;
+  --color-body: #5b6275;
+  --color-muted: #8a91a5;
+  --color-icon-muted: #afb8cf;
+
+  /* ---------- Text on dark surfaces ---------- */
+  --color-on-dark: #e4e9f8;
+  --color-on-dark-soft: #c9d0e2;
+  --color-on-dark-lead: #c2cae0;
+  --color-on-dark-muted: #b6bed3;
+
+  /* ---------- Feedback ---------- */
+  --color-error: #e04848;
+  --color-error-text: #c22f2f;
+  --color-error-soft: #fff5f5;
+  --color-success: #166534;
+  --color-success-line: #86efac;
+  --color-success-soft: #ecfdf5;
+  --color-whatsapp: #25d366;
+
+  /* ---------- Semantic aliases (components use THESE) ---------- */
+  --color-primary: var(--color-blue);
+  --color-primary-hover: var(--color-blue-dark);
+  --color-primary-soft: var(--color-blue-soft);
+  --color-accent: var(--color-gold);
+  --color-accent-hover: var(--color-gold-dark);
+  --color-heading: var(--color-navy);
+  --color-surface-dark: var(--color-navy);
+
+  /* ---------- Typography ---------- */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 6.4vw, 4.625rem);
+  --text-display--line-height: 1.1;
+  --text-h1: clamp(2rem, 4.6vw, 3.25rem);
+  --text-h2: clamp(1.625rem, 3.4vw, 2.375rem);
+  --text-lead: clamp(1rem, 1.6vw, 1.1875rem);
+  --text-lead-banner: clamp(1.0625rem, 1.8vw, 1.3125rem);
+  --text-phone: clamp(1.875rem, 4vw, 2.75rem);
+  --text-phone--line-height: 1.2;
+  --text-stat: clamp(2.5rem, 4.5vw, 3.375rem);
+  --text-stat--line-height: 1.1;
+  --text-numeral: 5.25rem;
+  --text-numeral-lg: 7.5rem;
+
+  --text-caption: 0.8125rem; /* 13px */
+  --text-small: 0.875rem; /* 14px */
+  --text-meta: 0.90625rem; /* 14.5px */
+  --text-label: 0.9375rem; /* 15px */
+  --text-copy: 0.96875rem; /* 15.5px */
+  --text-regular: 1rem; /* 16px */
+  --text-copy-lg: 1.03125rem; /* 16.5px */
+  --text-ui: 1.0625rem; /* 17px */
+  --text-title-sm: 1.125rem; /* 18px */
+  --text-title: 1.25rem; /* 20px */
+  --text-title-md: 1.3125rem; /* 21px */
+  --text-title-lg: 1.375rem; /* 22px */
+  --text-title-xl: 1.5rem; /* 24px */
+  --text-monogram: 1.875rem; /* 30px */
+
+  --leading-body: 1.75;
+  --leading-heading: 1.2;
+  --leading-copy: 1.6;
+  --leading-numeral: 0.8;
+
+  --tracking-display: -0.015em;
+  --tracking-title: -0.01em;
+  --tracking-label: 0.02em;
+  --tracking-eyebrow: 0.05em;
+  --tracking-footer: 0.2em;
+
+  /* ---------- Radius ---------- */
+  --radius-btn: 0.625rem;
+  --radius-item: 0.5rem;
+  --radius-icon: 0.75rem;
+  --radius-icon-md: 0.875rem;
+  --radius-input: 0.875rem;
+  --radius-menu: 0.875rem;
+  --radius-badge: 1.125rem;
+  --radius-badge-lg: 1.25rem;
+  --radius-card: 1.5rem;
+  --radius-panel: 2rem;
+  --radius-hero: 2.25rem;
+  --radius-pill: 50px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-card-hover: 0 22px 44px rgb(18 31 64 / 0.09);
+  --shadow-tile-hover: 0 16px 34px rgb(18 31 64 / 0.08);
+  --shadow-row-hover: 0 18px 40px rgb(18 31 64 / 0.08);
+  --shadow-dropdown: 0 18px 40px rgb(18 31 64 / 0.12);
+  --shadow-drawer: -10px 0 30px rgb(0 0 0 / 0.15);
+  --shadow-form: 0 20px 50px rgb(18 31 64 / 0.05);
+  --shadow-btn-primary: 0 10px 24px rgb(45 79 203 / 0.28);
+  --shadow-chip-active: 0 10px 22px rgb(246 201 85 / 0.35);
+  --shadow-whatsapp: 0 8px 20px rgb(37 211 102 / 0.4);
+  --shadow-to-top: 0 8px 20px rgb(45 79 203 / 0.35);
+  --shadow-avatar: 0 0 0 1px var(--color-line);
+
+  /* ---------- Layout ---------- */
+  --container-site: 73.75rem; /* 1180px */
+  --container-lead: 60rem;
+  --container-chips: 62.5rem;
+  --container-job: 45rem;
+  --container-banner: 42.5rem;
+  --container-call: 43.75rem;
+  --container-about: 26.25rem;
+  --container-drawer: 21.25rem;
+  --spacing-section: 6.25rem; /* 100px */
+  --spacing-section-sm: 4.375rem; /* 70px */
+  --spacing-header: 6.5rem; /* 104px */
+  --spacing-header-sm: 5.25rem; /* 84px */
+  --spacing-hero-photo: clamp(16.25rem, 38vw, 30rem);
+
+  /* ---------- Breakpoints ---------- */
+  --breakpoint-md: 43.75rem; /* 700px */
+  --breakpoint-lg: 68.8125rem; /* 1101px: desktop nav + hover dropdowns */
+
+  /* ---------- Motion ---------- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: ease;
+  --animate-fade-up: fade-up 0.7s var(--ease-standard) both;
+  --animate-page-in: page-in 0.4s ease;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- Composite backgrounds ---------- */
+:root {
+  --gradient-service-banner:
+    radial-gradient(
+      ellipse 45% 70% at 100% 0%,
+      var(--color-blue) 0%,
+      rgb(45 79 203 / 0.35) 45%,
+      transparent 75%
+    ),
+    linear-gradient(var(--color-surface-dark), var(--color-surface-dark));
+  --gradient-info-card: linear-gradient(
+    160deg,
+    var(--color-primary) 0%,
+    var(--color-blue-deep) 55%,
+    var(--color-blue-night) 100%
+  );
+}

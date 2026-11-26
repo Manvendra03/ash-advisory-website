@@ -1,0 +1,46 @@
+import { AtSign, Crosshair, Phone } from "lucide-react";
+
+import { CONTACT_INFO } from "@/constants/contact";
+import { CONTACT_PAGE } from "@/constants/pages";
+
+const ROWS = [
+  {
+    icon: AtSign,
+    title: CONTACT_PAGE.info.email,
+    value: CONTACT_INFO.email,
+    href: CONTACT_INFO.emailHref,
+  },
+  {
+    icon: Phone,
+    title: CONTACT_PAGE.info.phone,
+    value: CONTACT_INFO.phoneDisplay,
+    href: CONTACT_INFO.phoneHref,
+  },
+  { icon: Crosshair, title: CONTACT_PAGE.info.address, value: CONTACT_INFO.address },
+];
+
+export function ContactInfoCard() {
+  return (
+    <div className="relative flex h-full flex-col justify-center gap-8.5 overflow-hidden rounded-panel bg-info-card px-7 py-11 after:absolute after:-right-12.5 after:-bottom-12.5 after:size-47.5 after:rounded-full after:bg-accent md:px-12.5 md:py-15 lg:min-h-140">
+      {ROWS.map(({ icon: Icon, title, value, href }) => (
+        <div key={title} className="relative z-10 flex items-start gap-5.5">
+          <span className="grid size-15.5 shrink-0 place-items-center rounded-full bg-white text-primary">
+            <Icon className="size-6" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="mb-0.5 text-title-sm text-white">{title}</h2>
+            <p className="text-ui leading-copy wrap-anywhere text-on-dark">
+              {href ? (
+                <a href={href} className="transition-colors hover:text-accent">
+                  {value}
+                </a>
+              ) : (
+                value
+              )}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
