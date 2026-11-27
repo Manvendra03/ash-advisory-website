@@ -26,17 +26,9 @@ export const PAGE_SEO = {
     title: "About Us",
     description: `Learn about ${SITE_CONFIG.name}, a chartered accountancy firm in ${SITE_CONFIG.city} offering practical, principled advice.`,
   },
-  team: {
-    title: "Our Team",
-    description: `Meet the partners and senior professionals behind ${SITE_CONFIG.name}.`,
-  },
   services: {
     title: "Services",
     description: `Tax, assurance and advisory services from ${SITE_CONFIG.name}, delivered by specialists and coordinated by one team.`,
-  },
-  careers: {
-    title: "Careers",
-    description: `Current openings at ${SITE_CONFIG.name}. Work directly with partners across tax, audit and advisory.`,
   },
   contact: {
     title: "Contact",

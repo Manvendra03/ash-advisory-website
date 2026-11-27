@@ -17,7 +17,7 @@ export const buttonVariants = cva(
       },
       size: {
         pill: "rounded-pill px-8 py-3 text-regular md:text-ui",
-        nav: "rounded-btn px-9.5 py-3.5 text-ui shadow-none",
+        nav: "rounded-btn px-6 py-2 text-regular shadow-none",
       },
       withArrowCircle: { true: "", false: "" },
     },

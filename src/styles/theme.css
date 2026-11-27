@@ -54,11 +54,11 @@
   /* ---------- Typography ---------- */
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.5rem, 6.4vw, 4.625rem);
+  --text-display: clamp(2.5rem, 6.4vw, 5rem);
   --text-display--line-height: 1.1;
   --text-h1: clamp(2rem, 4.6vw, 3.25rem);
   --text-h2: clamp(1.625rem, 3.4vw, 2.375rem);
-  --text-lead: clamp(1rem, 1.6vw, 1.1875rem);
+  --text-lead: clamp(1.0625rem, 1.6vw, 1.3125rem);
   --text-lead-banner: clamp(1.0625rem, 1.8vw, 1.3125rem);
   --text-phone: clamp(1.875rem, 4vw, 2.75rem);
   --text-phone--line-height: 1.2;
@@ -121,9 +121,9 @@
   --shadow-avatar: 0 0 0 1px var(--color-line);
 
   /* ---------- Layout ---------- */
-  --container-site: 73.75rem; /* 1180px */
-  --container-lead: 60rem;
-  --container-chips: 62.5rem;
+  --container-site: 82rem; /* 1148px at the 14px desktop root */
+  --container-lead: 63rem;
+  --container-chips: 75rem;
   --container-job: 45rem;
   --container-banner: 42.5rem;
   --container-call: 43.75rem;
@@ -131,7 +131,7 @@
   --container-drawer: 21.25rem;
   --spacing-section: 6.25rem; /* 100px */
   --spacing-section-sm: 4.375rem; /* 70px */
-  --spacing-header: 6.5rem; /* 104px */
+  --spacing-header: 6rem; /* 84px at the 14px desktop root */
   --spacing-header-sm: 5.25rem; /* 84px */
   --spacing-hero-photo: clamp(16.25rem, 38vw, 30rem);
 

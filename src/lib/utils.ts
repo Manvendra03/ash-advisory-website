@@ -7,6 +7,8 @@ export { digitsOnly, formatPhoneHref, padNumber, stripPlaceholderBrackets } from
 // `text-ui` (size) and `text-white` (colour) are not treated as conflicting.
 const twMerge = extendTailwindMerge({
   extend: {
+    // `border-hairline` is a width; without this it is dropped as a clashing border colour.
+    classGroups: { "border-w": [{ border: ["hairline"] }] },
     theme: {
       text: [
         "display",

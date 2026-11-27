@@ -8,10 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ROUTES.HOME,
     ROUTES.ABOUT,
-    ROUTES.TEAM,
     ROUTES.SERVICES,
     ...SERVICES.map((service) => ROUTES.serviceDetail(service.slug)),
-    ROUTES.CAREERS,
     ROUTES.CONTACT,
   ];
 

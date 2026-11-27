@@ -1,39 +1,14 @@
 import type { BannerContent, CtaContent, HeadingContent } from "@/types";
 
 import { ROUTES } from "./routes";
-import { SITE_CONFIG } from "./site";
 
 export const BREADCRUMB_LABELS = {
   home: "Home",
   about: "About",
   aboutUs: "About Us",
-  team: "Our Team",
   services: "Services",
-  careers: "Careers",
   contact: "Contact",
 } as const;
-
-export const TEAM_PAGE = {
-  banner: {
-    eyebrow: "Our Team",
-    title: `The People Behind ${SITE_CONFIG.name}.`,
-    lead: "Qualified professionals who combine technical depth with a practical, business-first mindset.",
-  },
-  partners: { eyebrow: "Leadership", title: "Our Partners" },
-  seniorTeam: { eyebrow: "Professionals", title: "Senior Team" },
-  cta: {
-    eyebrow: "Careers",
-    title: "Want to Join Our Team?",
-    text: "We're always looking for curious, driven professionals.",
-    buttonLabel: "View Careers →",
-    href: ROUTES.CAREERS,
-  },
-} as const satisfies {
-  banner: BannerContent;
-  partners: HeadingContent;
-  seniorTeam: HeadingContent;
-  cta: CtaContent;
-};
 
 export const SERVICES_PAGE = {
   banner: {
@@ -69,26 +44,6 @@ export const SERVICE_DETAIL = {
   deliverablesTitle: string;
   learnMoreLabel: string;
   cta: CtaContent;
-};
-
-export const CAREERS_PAGE = {
-  banner: {
-    eyebrow: "Join Us",
-    title: "Grow Your Career With Us.",
-    lead: "Work directly with partners on real client engagements across tax, audit and advisory, with structured training and mentorship.",
-  },
-  openings: { eyebrow: "Current Openings", title: "Open Positions" },
-  applyLabel: "Apply",
-  cvBox: {
-    title: "Don't see a suitable role?",
-    textBefore: "Send your CV to",
-    textAfter: "and we'll reach out when a matching opportunity opens up.",
-  },
-} as const satisfies {
-  banner: BannerContent;
-  openings: HeadingContent;
-  applyLabel: string;
-  cvBox: Record<string, string>;
 };
 
 export const CONTACT_PAGE = {

@@ -14,13 +14,13 @@ export function HomeHero() {
   const { eyebrow, title, paragraphs, primaryCta, secondaryCta } = HOME_HERO;
 
   return (
-    <section className="bg-bg-soft pt-section-sm text-center md:pt-27.5">
+    <section className="bg-linear-to-b from-bg-soft to-white pt-section-sm text-center md:pt-22">
       <Container>
         <FadeIn>
           <Eyebrow uppercase className="mx-auto">
             {eyebrow}
           </Eyebrow>
-          <h1 className="mb-8.5 text-display font-bold tracking-display">{title}</h1>
+          <h1 className="mb-8.5 text-display font-semibold tracking-display">{title}</h1>
         </FadeIn>
         {paragraphs.map((paragraph, index) => (
           <FadeIn key={paragraph} delay={index + 1}>
@@ -28,7 +28,7 @@ export function HomeHero() {
           </FadeIn>
         ))}
         <FadeIn delay={2}>
-          <ul className="mx-auto mt-11.5 flex max-w-chips flex-wrap justify-center gap-4">
+          <ul className="mx-auto mt-10 flex max-w-chips flex-wrap justify-center gap-3">
             {SERVICES.map((service, index) => (
               <li key={service.slug} className="flex">
                 <Chip
@@ -40,7 +40,7 @@ export function HomeHero() {
             ))}
           </ul>
         </FadeIn>
-        <FadeIn delay={3} className="mt-11 flex flex-wrap justify-center gap-5.5">
+        <FadeIn delay={3} className="mt-8 flex flex-wrap justify-center gap-5.5">
           <Button href={primaryCta.href} withArrowCircle>
             {primaryCta.label}
           </Button>
@@ -56,7 +56,7 @@ export function HomeHero() {
               alt={IMAGES.homeHero.alt}
               fill
               preload
-              sizes="(min-width: 73.75rem) 1132px, 100vw"
+              sizes="(min-width: 120rem) 1264px, (min-width: 73.75rem) 1106px, 100vw"
               className="object-cover"
             />
             <span

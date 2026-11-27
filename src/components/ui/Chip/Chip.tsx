@@ -5,12 +5,12 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const chipVariants = cva(
-  "group inline-flex items-center gap-4.5 rounded-pill border-hairline py-2.5 pr-2.5 pl-5 text-label font-medium text-heading transition-all hover:border-accent hover:bg-accent hover:shadow-chip-active md:pl-7 md:text-ui",
+  "group inline-flex items-center gap-3 rounded-pill border-hairline py-2.5 pr-2.5 pl-5 text-label font-medium text-heading transition-all hover:border-accent hover:bg-accent hover:shadow-chip-active md:pl-6 md:text-ui",
   {
     variants: {
       active: {
         true: "border-accent bg-accent shadow-chip-active",
-        false: "border-line bg-white",
+        false: "border-separator bg-white shadow-form",
       },
     },
     defaultVariants: { active: false },

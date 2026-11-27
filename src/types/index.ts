@@ -27,8 +27,6 @@ export interface ContactInfo {
   phoneHref: string;
   email: string;
   emailHref: string;
-  careersEmail: string;
-  careersEmailHref: string;
   address: string;
   officeHours: string;
   whatsappNumber: string;
@@ -72,18 +70,6 @@ export interface Stat {
 export interface Industry {
   label: string;
   icon: IconComponent;
-}
-
-export interface JobMeta {
-  icon: IconComponent;
-  label: string;
-}
-
-export interface JobOpening {
-  id: string;
-  title: string;
-  meta: readonly JobMeta[];
-  description: string;
 }
 
 export interface LinkItem {

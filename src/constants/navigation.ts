@@ -6,14 +6,6 @@ import { SERVICES } from "./services";
 export const MAIN_NAV: readonly NavItem[] = [
   { label: "Home", href: ROUTES.HOME },
   {
-    label: "About",
-    href: ROUTES.ABOUT,
-    children: [
-      { label: "About Us", href: ROUTES.ABOUT },
-      { label: "Our Team", href: ROUTES.TEAM },
-    ],
-  },
-  {
     label: "Services",
     href: ROUTES.SERVICES,
     children: [
@@ -24,7 +16,7 @@ export const MAIN_NAV: readonly NavItem[] = [
       { label: "All Services", href: ROUTES.SERVICES },
     ],
   },
-  { label: "Careers", href: ROUTES.CAREERS },
+  { label: "About", href: ROUTES.ABOUT },
   { label: "Contact", href: ROUTES.CONTACT },
 ];
 

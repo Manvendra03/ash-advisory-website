@@ -1,5 +1,4 @@
 export * from "./about";
-export * from "./careers";
 export * from "./contact";
 export * from "./form";
 export * from "./home";
@@ -13,5 +12,4 @@ export * from "./seo";
 export * from "./services";
 export * from "./site";
 export * from "./stats";
-export * from "./team";
 export * from "./ui";

@@ -9,6 +9,28 @@
     scroll-behavior: smooth;
   }
 
+  /*
+   * Overall UI scale. Sizes are in rem, so these resize text and spacing together.
+   * Percentages keep the visitor's own browser font-size preference.
+   */
+  @media (width >= 43.75rem) {
+    html {
+      font-size: 93.75%; /* 15px */
+    }
+  }
+
+  @media (width >= 68.8125rem) {
+    html {
+      font-size: 87.5%; /* 14px */
+    }
+  }
+
+  @media (width >= 120rem) {
+    html {
+      font-size: 100%; /* 16px on very large screens */
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

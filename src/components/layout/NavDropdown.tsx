@@ -44,7 +44,7 @@ export function NavDropdown({ item, pathname, isActive }: NavDropdownProps) {
         aria-controls={menuId}
         onClick={handleToggle}
         className={cn(
-          "flex items-center gap-1.5 px-4 py-9.5 text-ui font-medium transition-colors hover:text-primary",
+          "flex items-center gap-1.5 px-4 py-8.5 text-ui font-medium transition-colors hover:text-primary",
           isActive ? "text-primary" : "text-heading",
         )}
       >

@@ -36,10 +36,9 @@ All content lives in `src/constants/`.
 | `routes.ts`                       | Every route path                                                                                         |
 | `navigation.ts`                   | Header menu, header button, footer bar links                                                             |
 | `services.ts`                     | All services and their sub-services                                                                      |
-| `partners.ts`, `team.ts`          | Partners and senior team                                                                                 |
+| `partners.ts`                     | Partners                                                                                                 |
 | `stats.ts`                        | Count-up figures                                                                                         |
 | `industries.ts`                   | Industry tiles                                                                                           |
-| `careers.ts`                      | Job openings                                                                                             |
 | `home.ts`, `about.ts`, `pages.ts` | Page copy, banners and call-to-action cards                                                              |
 | `images.ts`                       | Photo paths and alt text                                                                                 |
 | `seo.ts`                          | Base URL, titles, descriptions, keywords, Open Graph defaults                                            |
@@ -48,8 +47,7 @@ All content lives in `src/constants/`.
 
 - **Add a service:** append an object to `SERVICES`. The menu, home chips and cards, services page,
   footer, form dropdown, sitemap and its detail page update automatically.
-- **Add photos:** put files in `public/images/`, then update `images.ts`. For a partner or team
-  member, add `image: "/images/name.jpg"` to their entry.
+- **Add photos:** put files in `public/images/`, then update `images.ts`. For a partner, add `image: "/images/name.jpg"` to their entry.
 - **Add the logo:** save it as `public/images/logo.svg` and set `logoPath: "/images/logo.svg"` in
   `site.ts`. It is shown in a 62 × 62 px box in place of the "AA" monogram, beside the firm name.
 - **Social links:** entries in `socialLinks` appear under the footer contact details.
@@ -75,13 +73,11 @@ breakpoints and animations.
 - [ ] `[YEAR]` and `[CITY]`: `site.ts`
 - [ ] `[XX]+ professionals` and `[X] Chartered Accountants`: `home.ts`
 - [ ] `[YOUR PHONE]` (`PHONE_DISPLAY`) and `[YOUR NUMBER]` (`PHONE_NUMBER`, currently `+910000000000`): `contact.ts`
-- [ ] `[info@ashtadvisory.in]`, `[careers@ashtadvisory.in]`: `contact.ts` (remove the brackets once confirmed)
+- [ ] `[info@ashtadvisory.in]`: `contact.ts` (remove the brackets once confirmed)
 - [ ] `[YOUR ADDRESS]`, office hours, and the map query `YOUR OFFICE ADDRESS, India`: `contact.ts`
 - [ ] `[https://www.ashtadvisory.in]`: `seo.ts`
 - [ ] Partner names, qualifications and roles: `partners.ts`
-- [ ] Senior team names, qualifications and roles: `team.ts`
 - [ ] Stats (30, 7, 10): `stats.ts`
-- [ ] Job titles, locations and experience: `careers.ts`
 - [ ] Team and office photos: `images.ts` and `public/images/`
 - [ ] Logo (`site.ts`) and favicon (`public/favicon.ico`)
 
