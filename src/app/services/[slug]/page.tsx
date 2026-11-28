@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ServiceBanner } from "@/components/sections/services/ServiceBanner";
-import { SubServiceSection } from "@/components/sections/services/SubServiceSection";
+import { ServiceItemsSection } from "@/components/sections/services/ServiceItemsSection";
 import { CtaSection } from "@/components/ui/CtaSection";
 import { SERVICE_DETAIL } from "@/constants/pages";
 import { ROUTES } from "@/constants/routes";
@@ -38,9 +38,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
   return (
     <>
       <ServiceBanner service={service} />
-      {service.subServices.map((subService, index) => (
-        <SubServiceSection key={subService.title} subService={subService} index={index} />
-      ))}
+      <ServiceItemsSection service={service} />
       <CtaSection {...SERVICE_DETAIL.cta} />
     </>
   );

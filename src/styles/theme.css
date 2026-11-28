@@ -56,6 +56,8 @@
 
   --text-display: clamp(2.5rem, 6.4vw, 5rem);
   --text-display--line-height: 1.1;
+  --text-hero: clamp(2.125rem, 4vw, 3.5rem);
+  --text-hero--line-height: 1.15;
   --text-h1: clamp(2rem, 4.6vw, 3.25rem);
   --text-h2: clamp(1.625rem, 3.4vw, 2.375rem);
   --text-lead: clamp(1.0625rem, 1.6vw, 1.3125rem);
@@ -64,8 +66,6 @@
   --text-phone--line-height: 1.2;
   --text-stat: clamp(2.5rem, 4.5vw, 3.375rem);
   --text-stat--line-height: 1.1;
-  --text-numeral: 5.25rem;
-  --text-numeral-lg: 7.5rem;
 
   --text-caption: 0.8125rem; /* 13px */
   --text-small: 0.875rem; /* 14px */
@@ -85,7 +85,6 @@
   --leading-body: 1.75;
   --leading-heading: 1.2;
   --leading-copy: 1.6;
-  --leading-numeral: 0.8;
 
   --tracking-display: -0.015em;
   --tracking-title: -0.01em;
@@ -123,17 +122,15 @@
   /* ---------- Layout ---------- */
   --container-site: 82rem; /* 1148px at the 14px desktop root */
   --container-lead: 63rem;
-  --container-chips: 75rem;
   --container-job: 45rem;
   --container-banner: 42.5rem;
   --container-call: 43.75rem;
-  --container-about: 26.25rem;
+  --container-about: 19rem;
   --container-drawer: 21.25rem;
   --spacing-section: 6.25rem; /* 100px */
   --spacing-section-sm: 4.375rem; /* 70px */
   --spacing-header: 6rem; /* 84px at the 14px desktop root */
   --spacing-header-sm: 5.25rem; /* 84px */
-  --spacing-hero-photo: clamp(16.25rem, 38vw, 30rem);
 
   /* ---------- Breakpoints ---------- */
   --breakpoint-md: 43.75rem; /* 700px */
@@ -177,6 +174,7 @@
       transparent 75%
     ),
     linear-gradient(var(--color-surface-dark), var(--color-surface-dark));
+  --gradient-service-box: linear-gradient(150deg, #d6e2ff 0%, #e6eeff 50%, #f7f9ff 100%);
   --gradient-info-card: linear-gradient(
     160deg,
     var(--color-primary) 0%,

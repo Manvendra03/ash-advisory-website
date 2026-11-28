@@ -14,9 +14,9 @@ export const SERVICES_PAGE = {
   banner: {
     eyebrow: "Our Expertise",
     title: "Services",
-    lead: "Tax, assurance and advisory services delivered by specialists and coordinated by one team.",
+    lead: "Tax, GST, registrations, compliance, trademark and consulting services, all handled by one team.",
   },
-  list: { eyebrow: "Our Expertise", title: "What We Offer" },
+  jumpNavLabel: "Jump to a service",
   cta: {
     eyebrow: "Let's Talk",
     title: "Grow Your Business With Us",
@@ -24,13 +24,16 @@ export const SERVICES_PAGE = {
     buttonLabel: "Get In Touch →",
     href: ROUTES.CONTACT,
   },
-} as const satisfies { banner: BannerContent; list: HeadingContent; cta: CtaContent };
+} as const satisfies { banner: BannerContent; jumpNavLabel: string; cta: CtaContent };
 
 export const SERVICE_DETAIL = {
   bannerCtaLabel: "Contact Us",
   enquireLabel: "Enquire Now",
-  deliverablesTitle: "What We Deliver",
+  itemsNavLabel: "Services in this group",
+  eyebrow: "Our Services",
+  list: { eyebrow: "What's Included", title: "Services We Offer" },
   learnMoreLabel: "Learn More",
+  moreItemsSuffix: "more",
   cta: {
     eyebrow: "Let's Talk",
     title: "Grow Your Business",
@@ -41,8 +44,11 @@ export const SERVICE_DETAIL = {
 } as const satisfies {
   bannerCtaLabel: string;
   enquireLabel: string;
-  deliverablesTitle: string;
+  itemsNavLabel: string;
+  eyebrow: string;
+  list: HeadingContent;
   learnMoreLabel: string;
+  moreItemsSuffix: string;
   cta: CtaContent;
 };
 

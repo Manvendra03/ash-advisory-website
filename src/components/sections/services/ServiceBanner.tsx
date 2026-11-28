@@ -1,9 +1,9 @@
+import { ServiceJumpNav } from "@/components/sections/services/ServiceJumpNav";
 import { Button } from "@/components/ui/Button";
-import { IconBadge } from "@/components/ui/IconBadge";
-import { NumberedList } from "@/components/ui/NumberedList";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { BREADCRUMB_LABELS, SERVICE_DETAIL } from "@/constants/pages";
 import { ROUTES } from "@/constants/routes";
+import { toAnchorId } from "@/lib/format";
 import type { Service } from "@/types";
 
 export function ServiceBanner({ service }: { service: Service }) {
@@ -15,7 +15,7 @@ export function ServiceBanner({ service }: { service: Service }) {
         { label: BREADCRUMB_LABELS.services, href: ROUTES.SERVICES },
         { label: service.name },
       ]}
-      eyebrow={service.category}
+      eyebrow={SERVICE_DETAIL.eyebrow}
       title={service.name}
       lead={service.intro}
       actions={
@@ -24,10 +24,10 @@ export function ServiceBanner({ service }: { service: Service }) {
         </Button>
       }
       aside={
-        <div className="rounded-panel border-hairline border-white/14 bg-white/6 px-6 py-8 backdrop-blur-sm md:px-10 md:py-11">
-          <IconBadge icon={service.icon} size="xl" className="mb-7.5" />
-          <NumberedList items={service.subServices.map((subService) => subService.title)} />
-        </div>
+        <ServiceJumpNav
+          title={SERVICE_DETAIL.itemsNavLabel}
+          links={service.items.map(({ title }) => ({ id: toAnchorId(title), label: title }))}
+        />
       }
     />
   );

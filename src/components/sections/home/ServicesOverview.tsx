@@ -14,7 +14,7 @@ export function ServicesOverview() {
         <FadeIn>
           <SectionHeading {...HOME_SECTIONS.services} className="mb-14" />
         </FadeIn>
-        <CardGrid>
+        <CardGrid className="grid-cols-2 gap-4 lg:grid-cols-5">
           {SERVICES.map((service, index) => (
             <FadeIn key={service.slug} delay={index % 3}>
               <ServiceCard service={service} />

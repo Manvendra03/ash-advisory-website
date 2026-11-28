@@ -11,10 +11,14 @@ export function toWhatsappNumber(phoneNumber: string): string {
   return phoneNumber.replace(/\D/g, "");
 }
 
-export function padNumber(value: number): string {
-  return String(value).padStart(2, "0");
-}
-
 export function digitsOnly(value: string, maxLength: number): string {
   return value.replace(/\D/g, "").slice(0, maxLength);
+}
+
+/** Turns a title into an element id, e.g. "GST Audit" becomes "gst-audit". */
+export function toAnchorId(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

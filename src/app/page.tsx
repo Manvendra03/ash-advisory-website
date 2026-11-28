@@ -5,7 +5,6 @@ import { HomeHero } from "@/components/sections/home/HomeHero";
 import { IndustriesSection } from "@/components/sections/home/IndustriesSection";
 import { PartnersSection } from "@/components/sections/home/PartnersSection";
 import { ServicesOverview } from "@/components/sections/home/ServicesOverview";
-import { StatsGrid } from "@/components/sections/home/StatsGrid";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { ROUTES } from "@/constants/routes";
@@ -31,7 +30,6 @@ export default function HomePage() {
       <Section>
         <Container>
           <CallCard />
-          <StatsGrid />
         </Container>
       </Section>
       <IndustriesSection />

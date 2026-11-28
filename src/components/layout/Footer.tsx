@@ -10,7 +10,8 @@ import { SERVICES } from "@/constants/services";
 import { DISCLAIMER, SITE_CONFIG } from "@/constants/site";
 import { UI_LABELS } from "@/constants/ui";
 
-const TITLE_CLASSES = "mt-1.5 mb-6 text-label font-semibold tracking-footer text-heading uppercase";
+const TITLE_CLASSES =
+  "mt-1.5 mb-5 text-caption font-semibold tracking-footer text-heading uppercase";
 
 export function Footer() {
   const contactLinks = [
@@ -21,21 +22,21 @@ export function Footer() {
 
   return (
     <footer className="border-t-5 border-accent bg-white pt-22.5">
-      <Container className="grid gap-15 pb-15 md:grid-cols-2 lg:grid-cols-footer">
-        <div className="md:col-span-2 lg:col-span-1">
+      <Container className="grid gap-15 pb-15 md:grid-cols-2 lg:flex lg:justify-between lg:gap-10">
+        <div className="md:col-span-2">
           <Logo />
-          <p className="mt-6.5 max-w-about text-copy-lg">{SITE_CONFIG.description}</p>
+          <p className="mt-6.5 max-w-about text-small">{SITE_CONFIG.description}</p>
         </div>
-        <div>
-          <h2 className={TITLE_CLASSES}>{FOOTER_CONTENT.servicesTitle}</h2>
-          <ul className="space-y-3.5 pb-3.5 text-copy-lg">
+        <div className="md:col-span-2">
+          <h2 className={`${TITLE_CLASSES} text-center`}>{FOOTER_CONTENT.servicesTitle}</h2>
+          <ul className="grid grid-flow-col grid-cols-2 grid-rows-[repeat(5,auto)] gap-x-6 gap-y-2.5 pb-3.5 text-small">
             {SERVICES.map((service) => (
               <li key={service.slug}>
                 <Link
                   href={ROUTES.serviceDetail(service.slug)}
                   className="transition-colors hover:text-primary"
                 >
-                  {service.shortName}
+                  {service.name}
                 </Link>
               </li>
             ))}
@@ -43,7 +44,7 @@ export function Footer() {
         </div>
         <div>
           <h2 className={TITLE_CLASSES}>{FOOTER_CONTENT.contactTitle}</h2>
-          <address className="space-y-3.5 pb-3.5 text-copy-lg not-italic">
+          <address className="space-y-2.5 pb-3.5 text-small not-italic">
             <p>{CONTACT_INFO.address}</p>
             {contactLinks.map((link) => (
               <a
@@ -58,10 +59,10 @@ export function Footer() {
         </div>
       </Container>
       <Container>
-        <p className="pb-7 text-meta">{DISCLAIMER}</p>
+        <p className="pb-7 text-caption">{DISCLAIMER}</p>
       </Container>
       <div className="border-t border-line py-6">
-        <Container className="flex flex-wrap justify-between gap-3 text-copy">
+        <Container className="flex flex-wrap justify-between gap-3 text-caption">
           <p>{SITE_CONFIG.copyright}</p>
           <nav aria-label={UI_LABELS.footerNavigation}>
             <ul className="flex">

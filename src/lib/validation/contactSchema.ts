@@ -1,8 +1,10 @@
 import { z } from "zod";
 
-import { FORM_MESSAGES, FORM_RULES, SERVICE_OPTIONS } from "@/constants/form";
+import { CALL_TIME_OPTIONS, FORM_MESSAGES, FORM_RULES, SERVICE_OPTIONS } from "@/constants/form";
+import type { SelectOption } from "@/types";
 
-const optionalText = z.string().trim().max(FORM_RULES.shortTextMaxLength, FORM_MESSAGES.tooLong);
+const selectValue = (options: readonly SelectOption[], message: string) =>
+  z.string().refine((value) => options.some((option) => option.value === value), message);
 
 export const contactSchema = z.object({
   name: z
@@ -10,20 +12,9 @@ export const contactSchema = z.object({
     .trim()
     .min(FORM_RULES.nameMinLength, FORM_MESSAGES.name)
     .max(FORM_RULES.shortTextMaxLength, FORM_MESSAGES.tooLong),
-  email: z
-    .string()
-    .trim()
-    .max(FORM_RULES.shortTextMaxLength, FORM_MESSAGES.tooLong)
-    .regex(FORM_RULES.emailPattern, FORM_MESSAGES.email),
   phone: z.string().trim().regex(FORM_RULES.phonePattern, FORM_MESSAGES.phone),
-  service: z
-    .string()
-    .refine(
-      (value) => SERVICE_OPTIONS.some((option) => option.value === value),
-      FORM_MESSAGES.service,
-    ),
-  company: optionalText,
-  subject: optionalText,
+  callTime: selectValue(CALL_TIME_OPTIONS, FORM_MESSAGES.callTime),
+  service: selectValue(SERVICE_OPTIONS, FORM_MESSAGES.service),
   message: z
     .string()
     .trim()
@@ -37,11 +28,9 @@ export type ContactFormValues = z.infer<typeof contactSchema>;
 
 export const CONTACT_DEFAULT_VALUES: ContactFormValues = {
   name: "",
-  email: "",
   phone: "",
+  callTime: "",
   service: "",
-  company: "",
-  subject: "",
   message: "",
   website: "",
 };

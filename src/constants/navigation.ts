@@ -10,7 +10,7 @@ export const MAIN_NAV: readonly NavItem[] = [
     href: ROUTES.SERVICES,
     children: [
       ...SERVICES.map((service) => ({
-        label: service.shortName,
+        label: service.name,
         href: ROUTES.serviceDetail(service.slug),
       })),
       { label: "All Services", href: ROUTES.SERVICES },

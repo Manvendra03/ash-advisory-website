@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-export { digitsOnly, formatPhoneHref, padNumber, stripPlaceholderBrackets } from "./format";
+export { digitsOnly, formatPhoneHref, stripPlaceholderBrackets } from "./format";
 
 // Teaches tailwind-merge the custom tokens in theme.css, so that for example
 // `text-ui` (size) and `text-white` (colour) are not treated as conflicting.
@@ -12,14 +12,13 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: [
         "display",
+        "hero",
         "h1",
         "h2",
         "lead",
         "lead-banner",
         "phone",
         "stat",
-        "numeral",
-        "numeral-lg",
         "caption",
         "small",
         "meta",
@@ -62,15 +61,11 @@ const twMerge = extendTailwindMerge({
         "to-top",
         "avatar",
       ],
-      spacing: ["section", "section-sm", "header", "header-sm", "hero-photo"],
+      spacing: ["section", "section-sm", "header", "header-sm"],
     },
   },
 });
 
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
-}
-
-export function subSectionId(index: number): string {
-  return `sub-service-${index + 1}`;
 }

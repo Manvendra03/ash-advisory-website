@@ -7,15 +7,15 @@ import type { Service } from "@/types";
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
-    <Card>
-      <IconBadge icon={service.icon} className="mb-6" />
-      <h3 className="mb-2.5 text-title-lg">{service.name}</h3>
-      <p className="grow text-copy">{service.summary}</p>
+    <Card className="rounded-badge-lg px-4 py-5 md:px-5 md:py-6">
+      <IconBadge icon={service.icon} size="sm" className="mb-4" />
+      <h3 className="mb-2 text-regular">{service.name}</h3>
+      <p className="grow text-small leading-copy">{service.summary}</p>
       <ArrowLink
         href={ROUTES.serviceDetail(service.slug)}
         label={SERVICE_DETAIL.learnMoreLabel}
         context={service.name}
-        className="mt-5.5 self-start"
+        className="mt-3.5 self-start text-small"
       />
     </Card>
   );

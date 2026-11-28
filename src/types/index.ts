@@ -35,21 +35,18 @@ export interface ContactInfo {
   socialLinks: readonly SocialLink[];
 }
 
-export interface SubService {
+export interface ServiceItem {
   title: string;
-  paragraphs: readonly string[];
-  deliverables: readonly string[];
+  description: string;
 }
 
 export interface Service {
   slug: string;
   name: string;
-  shortName: string;
   icon: IconComponent;
-  category: string;
   summary: string;
   intro: string;
-  subServices: readonly SubService[];
+  items: readonly ServiceItem[];
 }
 
 export interface Person {

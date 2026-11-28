@@ -35,7 +35,7 @@ All content lives in `src/constants/`.
 | `contact.ts`                      | Phone, WhatsApp, emails, address, office hours, map query, social links                                  |
 | `routes.ts`                       | Every route path                                                                                         |
 | `navigation.ts`                   | Header menu, header button, footer bar links                                                             |
-| `services.ts`                     | All services and their sub-services                                                                      |
+| `services.ts`                     | All service groups and the services in each                                                                      |
 | `partners.ts`                     | Partners                                                                                                 |
 | `stats.ts`                        | Count-up figures                                                                                         |
 | `industries.ts`                   | Industry tiles                                                                                           |

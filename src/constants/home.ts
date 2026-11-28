@@ -2,14 +2,13 @@ import { ROUTES } from "./routes";
 import { SITE_CONFIG } from "./site";
 
 export const HOME_HERO = {
-  eyebrow: "About Us",
-  title: "Who Are We",
-  paragraphs: [
-    `Founded in ${SITE_CONFIG.foundedYear}, ${SITE_CONFIG.name} is a chartered accountancy firm based in ${SITE_CONFIG.city}. We help businesses, professionals and families stay compliant, plan with confidence and make better financial decisions.`,
-    `${SITE_CONFIG.name} is powered by a team of [XX]+ professionals, including [X] Chartered Accountants. Together we bring hands-on expertise in tax, audit, compliance and CFO advisory, with solutions shaped around each client's needs.`,
-  ],
+  eyebrow: `Chartered Accountants in ${SITE_CONFIG.city}`,
+  title: "Tax, GST & compliance,",
+  titleHighlight: "handled with care",
+  text: "We help businesses, professionals and families stay compliant, plan with confidence and make better financial decisions.",
   primaryCta: { label: "Let's Talk", href: ROUTES.CONTACT },
-  secondaryCta: { label: "Learn More", href: ROUTES.ABOUT, context: "about us" },
+  secondaryCta: { label: "Our Services", href: ROUTES.SERVICES },
+  badge: { title: "One firm, start to finish", text: "Registration, filing and advisory" },
 } as const;
 
 export const HOME_SECTIONS = {

@@ -6,15 +6,25 @@ import { useWatch } from "react-hook-form";
 import { FormStatusBanner } from "@/components/sections/contact/FormStatusBanner";
 import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
-import { FORM_FIELDS, FORM_MESSAGES, FORM_RULES, SERVICE_OPTIONS } from "@/constants/form";
+import {
+  CALL_TIME_OPTIONS,
+  FORM_FIELDS,
+  FORM_MESSAGES,
+  FORM_RULES,
+  SERVICE_OPTIONS,
+} from "@/constants/form";
 import { useContactForm } from "@/hooks/useContactForm";
 import { cn, digitsOnly } from "@/lib/utils";
 import type { ContactFormValues } from "@/lib/validation/contactSchema";
+import type { SelectOption } from "@/types";
 
 export function ContactForm() {
   const { form, status, handleSubmit } = useContactForm();
   const { errors, isSubmitting } = form.formState;
-  const selectedService = useWatch({ control: form.control, name: "service" });
+  const [selectedCallTime, selectedService] = useWatch({
+    control: form.control,
+    name: ["callTime", "service"],
+  });
 
   const fieldProps = (name: keyof ContactFormValues) => ({
     id: `contact-${name}`,
@@ -35,6 +45,27 @@ export function ContactForm() {
     };
   };
 
+  const selectProps = (
+    name: "callTime" | "service",
+    selectedValue: string,
+    options: readonly SelectOption[],
+  ) => ({
+    ...fieldProps(name),
+    as: "select" as const,
+    required: true,
+    className: cn(!selectedValue && "text-body"),
+    children: (
+      <>
+        <option value="">{FORM_FIELDS[name].placeholder}</option>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </>
+    ),
+  });
+
   return (
     <>
       <FormStatusBanner status={status} />
@@ -47,13 +78,6 @@ export function ContactForm() {
             required
           />
           <FormField
-            {...fieldProps("email")}
-            type="email"
-            placeholder={FORM_FIELDS.email.placeholder}
-            autoComplete="email"
-            required
-          />
-          <FormField
             {...phoneFieldProps()}
             type="tel"
             inputMode="numeric"
@@ -62,25 +86,8 @@ export function ContactForm() {
             autoComplete="tel-national"
             required
           />
-          <FormField
-            {...fieldProps("service")}
-            as="select"
-            required
-            className={cn(!selectedService && "text-body")}
-          >
-            <option value="">{FORM_FIELDS.service.placeholder}</option>
-            {SERVICE_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </FormField>
-          <FormField
-            {...fieldProps("company")}
-            placeholder={FORM_FIELDS.company.placeholder}
-            autoComplete="organization"
-          />
-          <FormField {...fieldProps("subject")} placeholder={FORM_FIELDS.subject.placeholder} />
+          <FormField {...selectProps("callTime", selectedCallTime, CALL_TIME_OPTIONS)} />
+          <FormField {...selectProps("service", selectedService, SERVICE_OPTIONS)} />
           <FormField
             {...fieldProps("message")}
             as="textarea"

@@ -69,6 +69,10 @@
   background-image: var(--gradient-service-banner);
 }
 
+@utility bg-service-box {
+  background-image: var(--gradient-service-box);
+}
+
 @utility bg-info-card {
   background-image: var(--gradient-info-card);
 }
@@ -77,28 +81,12 @@
   grid-template-columns: 1.15fr 0.85fr;
 }
 
-@utility grid-cols-sub-service {
-  grid-template-columns: 1.2fr 0.8fr;
-}
-
 @utility grid-cols-contact {
   grid-template-columns: 1fr 1.35fr;
 }
 
-@utility grid-cols-footer {
-  grid-template-columns: 1.25fr 0.85fr 1fr;
-}
-
-/* Slanted gold corner on the home hero photo. */
-@utility clip-slant {
-  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
-}
-
-/* Renders a decorative numeral from `data-number` without adding it to the document text. */
-@utility content-number {
-  &::before {
-    content: attr(data-number);
-  }
+@utility grid-cols-hero {
+  grid-template-columns: 1.1fr 0.9fr;
 }
 
 @utility animation-delay-* {

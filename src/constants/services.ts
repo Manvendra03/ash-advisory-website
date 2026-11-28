@@ -1,404 +1,410 @@
-import { Briefcase, ClipboardCheck, FileText, Globe, ReceiptText, TrendingUp } from "lucide-react";
+import {
+  BadgeCheck,
+  Building2,
+  Calculator,
+  ClipboardCheck,
+  Copyright,
+  FileBadge,
+  MessagesSquare,
+  ReceiptText,
+  Rocket,
+  Ship,
+} from "lucide-react";
 
 import type { Service } from "@/types";
 
 export const SERVICES: readonly Service[] = [
   {
-    slug: "virtual-cfo",
-    name: "Virtual CFO",
-    shortName: "V-CFO",
-    icon: TrendingUp,
-    category: "Financial Leadership",
-    summary:
-      "Senior finance leadership on demand — reporting, planning and strategy without the cost of a full-time CFO.",
+    slug: "income-tax-accounting",
+    name: "Income Tax & Accounting",
+    icon: Calculator,
+    summary: "ITR filing, tax planning, notice replies, TDS returns and bookkeeping.",
     intro:
-      "Our Virtual CFO practice gives growing businesses CFO-level reporting, planning and strategic insight — with the discipline of an in-house finance head at a fraction of the cost.",
-    subServices: [
+      "Income tax and accounting support for salaried individuals, businesses, companies, firms and trusts.",
+    items: [
       {
-        title: "MIS & Financial Reporting",
-        paragraphs: [
-          "Reliable numbers are the foundation of every good decision. We design and run a management information system that gives you accurate monthly financials, KPIs and variance analysis — in a format your team and investors can actually use.",
-          "Our reports go beyond compliance: we highlight trends, flag risks early and explain what the numbers mean for your business.",
-        ],
-        deliverables: [
-          "Monthly P&L, balance sheet and cash flow statements",
-          "Custom KPI dashboards for management",
-          "Budget vs. actual variance analysis",
-          "Board and investor reporting packs",
-          "Product and department-wise profitability",
-        ],
+        title: "Salary ITR Filing",
+        description: "Income tax return preparation and filing for salaried individuals.",
       },
       {
-        title: "Budgeting & Forecasting",
-        paragraphs: [
-          "We turn business plans into realistic budgets and rolling forecasts. By modelling scenarios, you can see the impact of hiring, expansion or pricing decisions before you commit.",
-          "Forecasts are reviewed regularly against actual results, so your plan stays relevant as conditions change.",
-        ],
-        deliverables: [
-          "Annual operating and capital budgets",
-          "Rolling 12-month forecasts",
-          "Scenario and sensitivity analysis",
-          "Projection models for funding",
-          "Periodic budget review meetings",
-        ],
+        title: "Business ITR Filing",
+        description:
+          "Return filing for proprietors, traders and professionals with business income.",
       },
       {
-        title: "Cash Flow & Working Capital Management",
-        paragraphs: [
-          "Profitable businesses can still run short of cash. We monitor inflows and outflows, tighten receivable and payable cycles, and help you keep the liquidity needed to operate and grow.",
-          "Where external funding is needed, we help you prepare and present a credible case to banks and lenders.",
-        ],
-        deliverables: [
-          "Weekly / monthly cash flow forecasts",
-          "Receivables and collections monitoring",
-          "Inventory and payables optimisation",
-          "Working capital limits and banking",
-          "Treasury and fund-flow planning",
-        ],
+        title: "Company ITR Filing",
+        description: "Income tax return filing for private and public companies.",
       },
       {
-        title: "Strategic Financial Advisory",
-        paragraphs: [
-          "As your virtual CFO, we sit at the table when key decisions are made. From pricing and cost structures to fundraising and restructuring, we bring a financial lens to strategy.",
-          "We also strengthen internal processes and controls so the business can scale with confidence.",
-        ],
-        deliverables: [
-          "Pricing, costing and margin improvement",
-          "Fundraising support and investor readiness",
-          "Business restructuring advice",
-          "Internal controls and process design",
-          "Due diligence support",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "income-tax",
-    name: "Income Tax",
-    shortName: "Income Tax",
-    icon: FileText,
-    category: "Direct Tax",
-    summary:
-      "Planning, compliance and representation for individuals, businesses and trusts under the Income-tax Act.",
-    intro:
-      "Our Direct Tax practice helps businesses, professionals, families and trusts manage their tax obligations through careful planning, accurate compliance and confident representation.",
-    subServices: [
-      {
-        title: "Tax Planning & Advisory",
-        paragraphs: [
-          "Effective tax planning starts well before year-end. We review your income streams, investments and business structure to find legitimate ways to reduce your tax burden while staying fully compliant.",
-          "Our advice covers individuals, HNIs, firms, LLPs, companies and trusts, including the choice between tax regimes.",
-        ],
-        deliverables: [
-          "Personal and corporate tax planning",
-          "Old vs. new tax regime evaluation",
-          "Capital gains planning",
-          "Business structuring from a tax perspective",
-          "Advance tax computation",
-        ],
+        title: "Partnership Firm / LLP ITR Filing",
+        description: "Return filing for partnership firms and limited liability partnerships.",
       },
       {
-        title: "Return Filing & Compliance",
-        paragraphs: [
-          "We prepare and file accurate income tax returns for every type of taxpayer and track every deadline on your behalf. Each return is checked against Form 26AS and AIS to avoid mismatches and notices.",
-          "We also handle intimations, rectifications and refund follow-ups.",
-        ],
-        deliverables: [
-          "ITR filing for individuals, firms, LLPs and companies",
-          "Reconciliation with 26AS, AIS and TIS",
-          "Responses to Section 143(1) intimations",
-          "Rectification and revised returns",
-          "Refund tracking and follow-up",
-        ],
+        title: "Trust / NGO ITR Filing",
+        description: "Return filing for trusts, societies and non-profit organisations.",
       },
       {
-        title: "TDS / TCS Compliance",
-        paragraphs: [
-          "TDS and TCS carry strict timelines and penalties for default. We manage the full cycle — from applicable rates to deposits and quarterly statements.",
-          "We also help clean up past defaults and resolve demands on the TRACES portal.",
-        ],
-        deliverables: [
-          "TDS/TCS applicability and rates",
-          "Monthly challan payments",
-          "Quarterly returns (24Q, 26Q, 27Q, 27EQ)",
-          "Form 16 / 16A generation",
-          "Resolution of TRACES defaults",
-        ],
+        title: "Income Tax Litigation (Notice Reply)",
+        description: "Drafting replies to income tax notices and representing you in proceedings.",
       },
       {
-        title: "Assessments, Appeals & Representation",
-        paragraphs: [
-          "When the department raises queries, a well-prepared response makes all the difference. We represent you in faceless and scrutiny assessments and pursue appeals where an order is unjustified.",
-          "Our approach is to resolve matters efficiently, backed by sound documentation and legal reasoning.",
-        ],
-        deliverables: [
-          "Faceless scrutiny assessments",
-          "Reassessment proceedings",
-          "Appeals before CIT(A) and ITAT",
-          "Penalty proceedings",
-          "Drafting replies to notices",
-        ],
+        title: "Tax Planning",
+        description: "Planning your income and investments to manage tax liability within the law.",
+      },
+      {
+        title: "TDS Return",
+        description: "Preparation and filing of periodic TDS returns and related corrections.",
+      },
+      {
+        title: "Accounting & Bookkeeping",
+        description: "Maintaining your books, ledgers and financial statements accurately.",
       },
     ],
   },
   {
     slug: "gst",
     name: "GST",
-    shortName: "GST",
     icon: ReceiptText,
-    category: "Indirect Tax",
-    summary:
-      "Registration, returns, advisory and litigation support across the full GST lifecycle.",
-    intro:
-      "Our Indirect Tax practice supports businesses across the entire GST lifecycle — from routine returns to classification questions, transaction advice and departmental proceedings.",
-    subServices: [
+    summary: "GST registration, return filing, audit and advisory.",
+    intro: "End-to-end GST support, from getting registered to staying compliant.",
+    items: [
       {
-        title: "GST Compliance & Returns",
-        paragraphs: [
-          "GST compliance is ongoing and detail-heavy. We handle registrations, monthly and annual returns, and the reconciliations that keep your input tax credit safe.",
-          "A structured monthly calendar means nothing is missed and your compliance record stays clean.",
-        ],
-        deliverables: [
-          "GST registration and amendments",
-          "GSTR-1, GSTR-3B and periodic returns",
-          "GSTR-9 / 9C annual returns",
-          "Purchase register vs. GSTR-2B matching",
-          "E-invoicing and e-way bill support",
-        ],
+        title: "GST Registration",
+        description: "Obtaining your GSTIN with the right documents and business details.",
       },
       {
-        title: "Classification, Valuation & ITC Advisory",
-        paragraphs: [
-          "Incorrect classification or valuation can lead to demands years later. We determine the correct HSN/SAC and rate, and advise on valuation, including related-party transactions.",
-          "We also review input tax credit eligibility so you claim everything allowed — and nothing that could be disallowed.",
-        ],
-        deliverables: [
-          "HSN / SAC classification opinions",
-          "Valuation of supplies",
-          "ITC eligibility and blocked credits",
-          "Reverse charge applicability",
-          "Place of supply analysis",
-        ],
+        title: "GST Return Filing",
+        description: "Preparation, reconciliation and timely filing of GST returns.",
       },
       {
-        title: "GST Advisory & Transaction Support",
-        paragraphs: [
-          "Business transactions often carry GST implications that are easy to overlook. We advise on contracts, new business models, restructuring and cross-border supplies before the deal is closed.",
-          "Periodic GST health checks identify risks and missed opportunities in existing processes.",
-        ],
-        deliverables: [
-          "Transaction structuring and contract review",
-          "GST health checks",
-          "Export, SEZ and LUT advisory",
-          "Advance ruling applications",
-          "Refund claims",
-        ],
+        title: "GST Audit",
+        description: "Review of GST records, returns and input tax credit to identify gaps.",
       },
       {
-        title: "Assessments, Representation & Litigation",
-        paragraphs: [
-          "From audit observations to show cause notices, we represent you before GST authorities with well-researched replies and supporting documentation.",
-          "Where required, we pursue appeals and coordinate with legal counsel to protect your position.",
-        ],
-        deliverables: [
-          "Departmental audit support",
-          "Replies to show cause notices",
-          "Representation before adjudicating authorities",
-          "Appeals before the Appellate Authority",
-          "Coordination for tribunal matters",
-        ],
+        title: "GST Consulting & Advisory",
+        description:
+          "Practical advice on rates, classification, input tax credit and transactions.",
       },
     ],
   },
   {
-    slug: "audit",
-    name: "Audit & Accountancy",
-    shortName: "Audit & Accountancy",
+    slug: "startup",
+    name: "Startup",
+    icon: Rocket,
+    summary: "Registration, project reports, funding advisory and consultancy for startups.",
+    intro: "Guidance for founders from the first registration to raising funds.",
+    items: [
+      {
+        title: "Startup Registration",
+        description: "Help with registering your startup and applying for startup recognition.",
+      },
+      {
+        title: "Detailed Project Report",
+        description:
+          "A structured report covering your business plan, costs and financial projections.",
+      },
+      {
+        title: "Startup Funding Advisory",
+        description: "Advice on funding options and preparing for lenders or investors.",
+      },
+      {
+        title: "Startup Consultancy",
+        description: "Practical guidance on structure, compliance and finances as you grow.",
+      },
+    ],
+  },
+  {
+    slug: "company-llp-registration",
+    name: "Company / LLP Registration",
+    icon: Building2,
+    summary: "Incorporation of companies, OPCs, Section 8 entities and LLPs.",
+    intro: "We help you choose the right structure and complete your incorporation.",
+    items: [
+      {
+        title: "Private Limited Company (Pvt)",
+        description:
+          "Incorporation of a private limited company with limited liability for its shareholders.",
+      },
+      {
+        title: "Public Company (Ltd)",
+        description: "Incorporation of a public limited company and its initial documentation.",
+      },
+      {
+        title: "One Person Company (OPC)",
+        description: "A company structure for a single founder.",
+      },
+      {
+        title: "Foundation / Section 8 Company",
+        description: "Registration of a not-for-profit company under Section 8.",
+      },
+      {
+        title: "Farmer Producer Company",
+        description: "Incorporation of a company owned by farmers or producer groups.",
+      },
+      {
+        title: "IFSC Company",
+        description: "Setting up a company in an International Financial Services Centre.",
+      },
+      {
+        title: "Limited Liability Partnership (LLP)",
+        description: "LLP incorporation, including drafting of the LLP agreement.",
+      },
+    ],
+  },
+  {
+    slug: "trademark-ip",
+    name: "Trademark / IP",
+    icon: Copyright,
+    summary: "Trademark, copyright and patent registration and protection.",
+    intro: "Protect your brand, creative work and inventions.",
+    items: [
+      {
+        title: "Trademark Registration",
+        description: "Search, application and filing to register your brand name or logo.",
+      },
+      {
+        title: "Expedited Trademark Registration",
+        description: "Filing with a request for faster processing of your application.",
+      },
+      {
+        title: "Trademark Objection",
+        description: "Preparing a reply to objections raised on your application.",
+      },
+      {
+        title: "Trademark Hearing",
+        description: "Preparation and representation at trademark hearings.",
+      },
+      {
+        title: "Trademark Opposition",
+        description: "Filing or responding to an opposition against a trademark.",
+      },
+      {
+        title: "Trademark Infringement Notice",
+        description: "Drafting or replying to notices about misuse of a trademark.",
+      },
+      {
+        title: "Trademark Renewal",
+        description: "Renewing your registration to keep your protection active.",
+      },
+      {
+        title: "Trademark Transfer",
+        description: "Documentation for assigning or transferring trademark ownership.",
+      },
+      {
+        title: "Copyright Registration",
+        description: "Registration of literary, artistic, software and other creative works.",
+      },
+      {
+        title: "Patent Registration",
+        description: "Support with patent applications for your inventions.",
+      },
+    ],
+  },
+  {
+    slug: "mca-compliance",
+    name: "MCA Compliance",
     icon: ClipboardCheck,
-    category: "Assurance",
-    summary:
-      "Independent audits and accurate books that build confidence with lenders, investors and regulators.",
-    intro:
-      "Our Assurance practice delivers independent, risk-focused audits and dependable accounting that lenders, investors and regulators can rely on.",
-    subServices: [
+    summary: "Annual filings, changes and closures for companies and LLPs.",
+    intro: "Ongoing compliance with the Ministry of Corporate Affairs for companies and LLPs.",
+    items: [
       {
-        title: "Statutory Audit",
-        paragraphs: [
-          "We conduct statutory audits of companies, LLPs and other entities in line with the Standards on Auditing issued by ICAI. Our risk-based approach focuses on what matters most while keeping disruption low.",
-          "Beyond the opinion, we share practical observations to strengthen reporting and controls.",
-        ],
-        deliverables: [
-          "Audit under the Companies Act, 2013",
-          "CARO reporting",
-          "Ind AS and AS compliance review",
-          "Audit of LLPs, trusts and societies",
-          "Management letter with recommendations",
-        ],
+        title: "Company Annual Compliance",
+        description:
+          "Annual returns, financial statement filings and related records for companies.",
       },
       {
-        title: "Internal Audit",
-        paragraphs: [
-          "Internal audit gives management an independent view of how processes and controls are working. We build audit plans around your key risks across operations, procurement, sales and payroll.",
-          "Findings come with clear, actionable recommendations and follow-up.",
-        ],
-        deliverables: [
-          "Risk-based internal audit plans",
-          "Process and control reviews",
-          "IFC testing",
-          "Fraud risk and compliance checks",
-          "Quarterly reports to management",
-        ],
+        title: "LLP Annual Compliance",
+        description: "Annual return and statement of accounts filings for LLPs.",
       },
       {
-        title: "Tax Audit",
-        paragraphs: [
-          "Businesses and professionals above prescribed limits need a tax audit under Section 44AB. We examine your books and file Form 3CA/3CB-3CD accurately and on time.",
-          "Our review also flags tax exposures early, before the return is filed.",
-        ],
-        deliverables: [
-          "Tax audit under Section 44AB",
-          "Form 3CA / 3CB and 3CD",
-          "Disallowance and TDS verification",
-          "Reconciliation with GST returns",
-          "Other certifications",
-        ],
+        title: "OPC Annual Compliance",
+        description: "Yearly filings and records for One Person Companies.",
       },
       {
-        title: "Bookkeeping & Accounting",
-        paragraphs: [
-          "Clean, up-to-date books save time and stress at year-end. We maintain your records on Tally, Zoho Books, QuickBooks or your preferred platform, with regular reconciliations.",
-          "You get accurate financial statements, ready for audits, tax filings and management review.",
-        ],
-        deliverables: [
-          "Day-to-day bookkeeping",
-          "Bank, vendor and customer reconciliations",
-          "Monthly and year-end closing",
-          "Financial statement preparation",
-          "Fixed asset register",
-        ],
+        title: "Auditor Appointment",
+        description: "Documentation and filings for appointing an auditor.",
+      },
+      {
+        title: "Director Change",
+        description: "Appointment, resignation or removal of directors.",
+      },
+      {
+        title: "Name Change",
+        description: "Changing the registered name of your company or LLP.",
+      },
+      {
+        title: "Object Change",
+        description: "Altering the business objects stated in your constitution documents.",
+      },
+      {
+        title: "Registered Office Change",
+        description: "Shifting your registered office and filing the required forms.",
+      },
+      {
+        title: "Increase Share Capital",
+        description: "Approvals and filings to increase authorised share capital.",
+      },
+      {
+        title: "Company Strike Off",
+        description: "Applying to remove a company's name from the register.",
+      },
+      {
+        title: "LLP Strike Off",
+        description: "Applying to close an LLP and remove its name from the register.",
+      },
+      {
+        title: "Other Required Compliance",
+        description: "Any other event-based or periodic filing your entity needs.",
       },
     ],
   },
   {
-    slug: "international",
-    name: "International Accounting",
-    shortName: "International Accounting",
-    icon: Globe,
-    category: "Global Services",
-    summary:
-      "Outsourced accounting, reporting and payroll support for businesses and firms based outside India.",
-    intro:
-      "Our Global Services practice provides reliable, cost-effective accounting, reporting and payroll support for overseas businesses and accounting firms.",
-    subServices: [
+    slug: "import-export-certificates",
+    name: "Import Export Certificates",
+    icon: Ship,
+    summary: "IEC, ICEGATE, RCMC, LUT and SEZ compliance for importers and exporters.",
+    intro: "Registrations and compliance support for cross-border trade.",
+    items: [
       {
-        title: "Outsourced Accounting",
-        paragraphs: [
-          "We act as an extension of your finance team, handling bookkeeping and accounting for businesses and CPA firms in the US, UK, Australia, the Middle East and beyond.",
-          "Secure processes, defined turnaround times and experienced staff ensure quality across time zones.",
-        ],
-        deliverables: [
-          "QuickBooks, Xero, Sage and NetSuite",
-          "Payables and receivables management",
-          "Bank and card reconciliations",
-          "Month-end close support",
-          "Sales tax / VAT workings",
-        ],
+        title: "Import Export Code (IEC Certificate)",
+        description: "Application for the code required to import or export from India.",
       },
       {
-        title: "CFO Outsourcing for Global Companies",
-        paragraphs: [
-          "Companies expanding internationally need strategic finance support without building a large team. We provide fractional CFO services covering reporting, planning and investor communication.",
-          "We also help foreign companies with Indian subsidiaries manage compliance and group reporting.",
-        ],
-        deliverables: [
-          "Fractional CFO for overseas businesses",
-          "Budgeting and board reporting",
-          "India entry and subsidiary support",
-          "Group consolidation",
-          "Investor and lender reporting",
-        ],
+        title: "ICEGATE Registration",
+        description: "Registration on the Indian Customs electronic filing gateway.",
       },
       {
-        title: "US / UK GAAP & IFRS Reporting",
-        paragraphs: [
-          "We prepare financial statements and reporting packs under US GAAP, UK GAAP and IFRS, including conversions, reconciliations and disclosures.",
-          "This keeps reporting consistent for parent companies, auditors and investors.",
-        ],
-        deliverables: [
-          "Statements under US GAAP, UK GAAP and IFRS",
-          "Ind AS to IFRS / US GAAP conversion",
-          "Group reporting packs",
-          "Audit-ready schedules",
-          "Technical accounting support",
-        ],
+        title: "RCMC Registration",
+        description:
+          "Registration-cum-Membership Certificate from the relevant export promotion body.",
       },
       {
-        title: "Payroll & Compliance Support",
-        paragraphs: [
-          "Payroll errors affect employee trust and can trigger penalties. We process payroll accurately and on schedule, and support related statutory filings.",
-          "For India operations we also manage PF, ESI, professional tax and TDS on salaries.",
-        ],
-        deliverables: [
-          "End-to-end payroll processing",
-          "Payslips and payroll reports",
-          "Statutory payroll filings",
-          "Reimbursements and benefits",
-          "Year-end payroll reconciliations",
-        ],
+        title: "LUT (Letter of Undertaking)",
+        description: "Filing an LUT to export without payment of IGST.",
+      },
+      {
+        title: "SEZ Compliance",
+        description: "Compliance support for units operating in Special Economic Zones.",
       },
     ],
   },
   {
-    slug: "other",
-    name: "Other Services",
-    shortName: "Other Services",
-    icon: Briefcase,
-    category: "Specialised Advisory",
-    summary: "Valuation, IPO readiness and project finance advisory for key business milestones.",
-    intro:
-      "Our Specialised Advisory practice supports businesses at milestone moments — from valuations and IPO readiness to project financing and long-term financial planning.",
-    subServices: [
+    slug: "business-registration-license",
+    name: "Business Registration / License",
+    icon: BadgeCheck,
+    summary: "Licences and registrations needed to start and run your business.",
+    intro: "We identify the registrations your business needs and help you obtain them.",
+    items: [
       {
-        title: "Valuation Services",
-        paragraphs: [
-          "Whether for fundraising, mergers, regulatory compliance or disputes, a well-supported valuation is essential. We use recognised methods to arrive at a fair, defensible value of businesses, shares and intangibles.",
-          "Reports are prepared to meet Income-tax Act, Companies Act and FEMA requirements, as applicable.",
-        ],
-        deliverables: [
-          "Business and equity share valuation",
-          "Valuation for fundraising and ESOPs",
-          "Regulatory valuations",
-          "Intangible asset valuation",
-          "Purchase price allocation",
-        ],
+        title: "Trade License",
+        description: "Licence from the local authority to carry on your trade.",
       },
       {
-        title: "IPO Advisory & Support",
-        paragraphs: [
-          "Going public requires careful preparation across finance, governance and compliance. We assess readiness, close gaps in reporting and controls, and work alongside merchant bankers and legal advisors.",
-          "SME and Main Board aspirants benefit from our structured, step-by-step approach.",
-        ],
-        deliverables: [
-          "IPO readiness assessment",
-          "Restatement of financial statements",
-          "Governance and internal controls",
-          "Coordination with intermediaries",
-          "Post-listing compliance",
-        ],
+        title: "FSSAI Registration",
+        description: "Food safety registration or licence for food businesses.",
       },
       {
-        title: "Project Financing & Financial Planning",
-        paragraphs: [
-          "New projects need well-structured financing. We prepare detailed project reports and projections, assess viability and help you approach banks with confidence.",
-          "We also assist with government subsidy and incentive schemes where applicable.",
-        ],
-        deliverables: [
-          "Detailed project reports (DPR)",
-          "Projections and CMA data",
-          "Loan syndication support",
-          "Subsidy and incentive advisory",
-          "Debt restructuring",
-        ],
+        title: "ISO Registration",
+        description: "Support with obtaining ISO certification for your management systems.",
+      },
+      {
+        title: "12A & 80G Registration",
+        description: "Income tax registrations for charitable organisations and their donors.",
+      },
+      {
+        title: "Partnership Registration",
+        description: "Registering your partnership firm with the Registrar of Firms.",
+      },
+      {
+        title: "Partnership Deed",
+        description: "Drafting a deed that sets out partners' roles, shares and terms.",
+      },
+      {
+        title: "Society Registration",
+        description: "Registration of societies formed for charitable or common purposes.",
+      },
+      {
+        title: "Trust Registration",
+        description: "Drafting the trust deed and registering the trust.",
+      },
+      {
+        title: "RERA Registration",
+        description: "Registration of real estate projects and agents under RERA.",
+      },
+      {
+        title: "Udyam / MSME Registration",
+        description: "Udyam registration for micro, small and medium enterprises.",
+      },
+      {
+        title: "TAN Registration",
+        description: "Application for the Tax Deduction and Collection Account Number.",
+      },
+      {
+        title: "Professional Tax Registration",
+        description: "Registration for professional tax where your state levies it.",
+      },
+      {
+        title: "Fire & Safety License",
+        description: "Support with fire safety approvals for your premises.",
+      },
+      {
+        title: "Halal License",
+        description: "Support with obtaining Halal certification for products or services.",
+      },
+    ],
+  },
+  {
+    slug: "certificates",
+    name: "Certificates",
+    icon: FileBadge,
+    summary: "Turnover, net worth and dues certificates, DSC, CMA reports and more.",
+    intro: "Certificates and reports for banks, tenders, visas and regulatory filings.",
+    items: [
+      {
+        title: "Turnover Certificate",
+        description: "Certification of business turnover for tenders, banks and other purposes.",
+      },
+      {
+        title: "Net Worth Certificate",
+        description: "Certification of net worth for loans, visas, tenders and similar needs.",
+      },
+      {
+        title: "Statutory Dues Certificate",
+        description: "Certification of the status of statutory dues.",
+      },
+      {
+        title: "Digital Signature (DSC)",
+        description: "Digital signature certificates for online filings and signing.",
+      },
+      {
+        title: "CMA or Projection Report",
+        description: "CMA data and financial projections for bank finance.",
+      },
+      {
+        title: "NABL Certified Water Report",
+        description:
+          "Assistance in obtaining a water test report from a NABL-accredited laboratory.",
+      },
+    ],
+  },
+  {
+    slug: "consultation",
+    name: "Consultation",
+    icon: MessagesSquare,
+    summary: "Business, legal and tax consulting.",
+    intro: "Talk through your questions and decisions with our team.",
+    items: [
+      {
+        title: "Business Consulting",
+        description: "Advice on business structure, operations, finances and growth.",
+      },
+      {
+        title: "Legal Consulting",
+        description: "Guidance on business-related legal and regulatory matters.",
+      },
+      {
+        title: "Tax Consulting",
+        description: "Advice on direct and indirect tax questions.",
       },
     ],
   },

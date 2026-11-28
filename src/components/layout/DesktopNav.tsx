@@ -8,7 +8,10 @@ import { cn } from "@/lib/utils";
 
 export function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label={UI_LABELS.mainNavigation} className="ml-auto hidden whitespace-nowrap lg:block">
+    <nav
+      aria-label={UI_LABELS.mainNavigation}
+      className="ml-auto hidden whitespace-nowrap lg:block"
+    >
       <ul className="flex items-center gap-1.5">
         {MAIN_NAV.map((item) => {
           const isActive = isNavItemActive(item, pathname);

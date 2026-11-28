@@ -13,7 +13,7 @@ export const SITE_CONFIG: SiteConfig = {
   city: CITY,
   country: "India",
   locale: "en-IN",
-  description: `Founded in ${FOUNDED_YEAR}, ${FIRM_NAME} is a chartered accountancy firm based in ${CITY}, helping clients with tax, audit, compliance and CFO advisory — with integrity and care.`,
+  description: `Founded in ${FOUNDED_YEAR}, ${FIRM_NAME} is a chartered accountancy firm based in ${CITY}, helping clients with tax, GST, registrations and compliance — with integrity and care.`,
   copyright: `© ${new Date().getFullYear()} ${FIRM_NAME}. All Rights Reserved.`,
   logoPath: null,
 };

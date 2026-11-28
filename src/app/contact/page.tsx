@@ -6,6 +6,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { PageBanner } from "@/components/ui/PageBanner";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { IMAGES } from "@/constants/images";
 import { BREADCRUMB_LABELS, CONTACT_PAGE } from "@/constants/pages";
 import { ROUTES } from "@/constants/routes";
 import { PAGE_SEO } from "@/constants/seo";
@@ -17,6 +18,8 @@ export default function ContactPage() {
   return (
     <>
       <PageBanner
+        variant="dark"
+        backgroundImage={IMAGES.contactBanner}
         {...CONTACT_PAGE.banner}
         breadcrumbs={[
           { label: BREADCRUMB_LABELS.home, href: ROUTES.HOME },
