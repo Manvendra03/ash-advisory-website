@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { BackToTop } from "@/components/layout/BackToTop";
+import { CallbackButton } from "@/components/layout/CallbackButton";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <main id={MAIN_CONTENT_ID}>{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <CallbackButton />
         <BackToTop />
         <JsonLd />
       </body>

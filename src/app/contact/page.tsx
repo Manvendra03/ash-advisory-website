@@ -1,6 +1,5 @@
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { ContactInfoCard } from "@/components/sections/contact/ContactInfoCard";
-import { MapEmbed } from "@/components/sections/contact/MapEmbed";
 import { Container } from "@/components/ui/Container";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { PageBanner } from "@/components/ui/PageBanner";
@@ -39,9 +38,6 @@ export default function ContactPage() {
               </div>
             </FadeIn>
           </div>
-          <FadeIn>
-            <MapEmbed />
-          </FadeIn>
         </Container>
       </Section>
     </>

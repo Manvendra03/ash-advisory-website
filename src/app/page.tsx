@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 
-import { CallCard } from "@/components/sections/home/CallCard";
+import { TaglineBand } from "@/components/sections/home/TaglineBand";
 import { HomeHero } from "@/components/sections/home/HomeHero";
 import { IndustriesSection } from "@/components/sections/home/IndustriesSection";
-import { PartnersSection } from "@/components/sections/home/PartnersSection";
 import { ServicesOverview } from "@/components/sections/home/ServicesOverview";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -26,10 +25,9 @@ export default function HomePage() {
     <>
       <HomeHero />
       <ServicesOverview />
-      <PartnersSection />
       <Section>
         <Container>
-          <CallCard />
+          <TaglineBand />
         </Container>
       </Section>
       <IndustriesSection />

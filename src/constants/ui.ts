@@ -7,7 +7,6 @@ export const UI_LABELS = {
   closeMenu: "Close menu",
   backToTop: "Back to top",
   whatsapp: "Chat on WhatsApp",
-  mapTitle: "office location",
   skipToContent: "Skip to content",
 } as const;
 

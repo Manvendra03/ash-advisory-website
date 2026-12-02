@@ -18,7 +18,7 @@ export const SERVICES: readonly Service[] = [
     slug: "income-tax-accounting",
     name: "Income Tax & Accounting",
     icon: Calculator,
-    summary: "ITR filing, tax planning, notice replies, TDS returns and bookkeeping.",
+    summary: "ITR filing, income tax advisory, notice replies, TDS return filing and bookkeeping.",
     intro:
       "Income tax and accounting support for salaried individuals, businesses, companies, firms and trusts.",
     items: [
@@ -48,11 +48,11 @@ export const SERVICES: readonly Service[] = [
         description: "Drafting replies to income tax notices and representing you in proceedings.",
       },
       {
-        title: "Tax Planning",
+        title: "Income Tax Advisory",
         description: "Planning your income and investments to manage tax liability within the law.",
       },
       {
-        title: "TDS Return",
+        title: "TDS Return Filing",
         description: "Preparation and filing of periodic TDS returns and related corrections.",
       },
       {
@@ -65,7 +65,7 @@ export const SERVICES: readonly Service[] = [
     slug: "gst",
     name: "GST",
     icon: ReceiptText,
-    summary: "GST registration, return filing, audit and advisory.",
+    summary: "GST registration, return filing, GSTR 9/9C filing and advisory.",
     intro: "End-to-end GST support, from getting registered to staying compliant.",
     items: [
       {
@@ -77,8 +77,8 @@ export const SERVICES: readonly Service[] = [
         description: "Preparation, reconciliation and timely filing of GST returns.",
       },
       {
-        title: "GST Audit",
-        description: "Review of GST records, returns and input tax credit to identify gaps.",
+        title: "GSTR 9/9C Filing",
+        description: "Preparation and filing of the GST annual return (GSTR-9) and reconciliation statement (GSTR-9C).",
       },
       {
         title: "GST Consulting & Advisory",
@@ -91,7 +91,7 @@ export const SERVICES: readonly Service[] = [
     slug: "startup",
     name: "Startup",
     icon: Rocket,
-    summary: "Registration, project reports, funding advisory and consultancy for startups.",
+    summary: "Registration, project reports, CMA and projections, funding advisory and consultancy for startups.",
     intro: "Guidance for founders from the first registration to raising funds.",
     items: [
       {
@@ -102,6 +102,10 @@ export const SERVICES: readonly Service[] = [
         title: "Detailed Project Report",
         description:
           "A structured report covering your business plan, costs and financial projections.",
+      },
+      {
+        title: "CMA or Projection Report",
+        description: "CMA data and financial projections for bank finance.",
       },
       {
         title: "Startup Funding Advisory",
@@ -357,7 +361,7 @@ export const SERVICES: readonly Service[] = [
     slug: "certificates",
     name: "Certificates",
     icon: FileBadge,
-    summary: "Turnover, net worth and dues certificates, DSC, CMA reports and more.",
+    summary: "Turnover, net worth and dues certificates, DSC and more.",
     intro: "Certificates and reports for banks, tenders, visas and regulatory filings.",
     items: [
       {
@@ -375,10 +379,6 @@ export const SERVICES: readonly Service[] = [
       {
         title: "Digital Signature (DSC)",
         description: "Digital signature certificates for online filings and signing.",
-      },
-      {
-        title: "CMA or Projection Report",
-        description: "CMA data and financial projections for bank finance.",
       },
       {
         title: "NABL Certified Water Report",

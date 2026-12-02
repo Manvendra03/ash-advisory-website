@@ -9,9 +9,9 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={UI_LABELS.whatsapp}
-      className="fixed bottom-5.5 left-5.5 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-whatsapp transition-transform hover:scale-108"
+      className="fixed bottom-25 right-5.5 z-30 grid size-16 place-items-center rounded-full bg-whatsapp text-white shadow-whatsapp transition-transform hover:scale-108"
     >
-      <WhatsAppIcon className="size-7" />
+      <WhatsAppIcon className="size-8" />
     </a>
   );
 }

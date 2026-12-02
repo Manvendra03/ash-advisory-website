@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 
@@ -35,7 +35,13 @@ export function Header() {
         <Container className="flex h-header-sm items-center justify-between gap-6 md:h-header">
           <Logo />
           <DesktopNav pathname={pathname} />
-          <Button href={HEADER_CTA.href} size="nav" className="hidden lg:inline-flex">
+          <Button
+            href={HEADER_CTA.href}
+            variant="accent"
+            size="nav"
+            className="hidden rounded-pill px-6 py-2.5 lg:inline-flex"
+          >
+            <Phone className="size-5 fill-current" aria-hidden="true" />
             {HEADER_CTA.label}
           </Button>
           <button

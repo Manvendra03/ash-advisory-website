@@ -2,13 +2,14 @@ import { ROUTES } from "./routes";
 import { SITE_CONFIG } from "./site";
 
 export const HOME_HERO = {
-  eyebrow: `Chartered Accountants in ${SITE_CONFIG.city}`,
-  title: "Tax, GST & compliance,",
-  titleHighlight: "handled with care",
+  title: "Your",
+  titleHighlight: "Growth Partner",
+  excludedServiceSlugs: ["business-registration-license", "certificates"],
+  disclaimer: `${SITE_CONFIG.name} is providing professional advisory and process facilitation. Registrations and approvals are issued solely by the relevant authorities.`,
   text: "We help businesses, professionals and families stay compliant, plan with confidence and make better financial decisions.",
   primaryCta: { label: "Let's Talk", href: ROUTES.CONTACT },
   secondaryCta: { label: "Our Services", href: ROUTES.SERVICES },
-  badge: { title: "One firm, start to finish", text: "Registration, filing and advisory" },
+  badge: { title: "Ideas to Success", text: "Registration, filing and advisory" },
 } as const;
 
 export const HOME_SECTIONS = {

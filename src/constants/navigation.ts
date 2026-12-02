@@ -1,5 +1,6 @@
 import type { LinkItem, NavItem } from "@/types";
 
+import { CONTACT_INFO } from "./contact";
 import { ROUTES } from "./routes";
 import { SERVICES } from "./services";
 
@@ -17,7 +18,7 @@ export const MAIN_NAV: readonly NavItem[] = [
     ],
   },
   { label: "About", href: ROUTES.ABOUT },
-  { label: "Contact", href: ROUTES.CONTACT },
+  { label: "Contact Us", href: ROUTES.CONTACT },
 ];
 
 export const FOOTER_LINKS: readonly LinkItem[] = [
@@ -25,4 +26,4 @@ export const FOOTER_LINKS: readonly LinkItem[] = [
   { label: "About Us", href: ROUTES.ABOUT },
 ];
 
-export const HEADER_CTA: LinkItem = { label: "Let's Talk", href: ROUTES.CONTACT };
+export const HEADER_CTA: LinkItem = { label: "Book a Call now", href: CONTACT_INFO.phoneHref };

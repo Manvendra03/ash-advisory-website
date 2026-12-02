@@ -15,7 +15,7 @@ export function digitsOnly(value: string, maxLength: number): string {
   return value.replace(/\D/g, "").slice(0, maxLength);
 }
 
-/** Turns a title into an element id, e.g. "GST Audit" becomes "gst-audit". */
+/** Turns a title into an element id, e.g. "GSTR 9/9C Filing" becomes "gstr-9-9c-filing". */
 export function toAnchorId(title: string): string {
   return title
     .toLowerCase()

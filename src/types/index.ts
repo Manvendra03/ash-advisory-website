@@ -31,7 +31,6 @@ export interface ContactInfo {
   officeHours: string;
   whatsappNumber: string;
   whatsappHref: string;
-  mapEmbedUrl: string;
   socialLinks: readonly SocialLink[];
 }
 

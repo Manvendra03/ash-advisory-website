@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Phone, X } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { MobileNavItem } from "@/components/layout/MobileNavItem";
@@ -75,7 +75,14 @@ export function MobileNav({ isOpen, pathname, onClose }: MobileNavProps) {
           </ul>
         </nav>
         <div className="px-7 py-6">
-          <Button href={HEADER_CTA.href} onClick={onClose} size="nav" className="w-full">
+          <Button
+            href={HEADER_CTA.href}
+            onClick={onClose}
+            variant="accent"
+            size="nav"
+            className="w-full rounded-pill py-2.5"
+          >
+            <Phone className="size-5 fill-current" aria-hidden="true" />
             {HEADER_CTA.label}
           </Button>
         </div>

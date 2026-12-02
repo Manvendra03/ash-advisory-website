@@ -7,7 +7,7 @@ const CITY = "[CITY]";
 export const SITE_CONFIG: SiteConfig = {
   name: FIRM_NAME,
   brandText: "ashtadvisory",
-  tagline: "Chartered Accountants",
+  tagline: "Your Growth Partner",
   monogramCaption: "INDIA",
   foundedYear: FOUNDED_YEAR,
   city: CITY,

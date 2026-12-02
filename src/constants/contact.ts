@@ -12,7 +12,6 @@ const PHONE_DISPLAY = "[YOUR PHONE]";
 const EMAIL = "[info@ashtadvisory.in]";
 const ADDRESS = "[YOUR ADDRESS]";
 const OFFICE_HOURS = "[Mon – Sat, 10:00 AM – 6:30 PM]";
-const MAP_QUERY = "YOUR OFFICE ADDRESS, India"; // [REPLACE] with your office address
 /* ------------------------------------------------- */
 
 export const CONTACT_INFO: ContactInfo = {
@@ -24,7 +23,6 @@ export const CONTACT_INFO: ContactInfo = {
   officeHours: OFFICE_HOURS,
   whatsappNumber: toWhatsappNumber(WHATSAPP_NUMBER),
   whatsappHref: `https://wa.me/${toWhatsappNumber(WHATSAPP_NUMBER)}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
-  mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`,
   // Add { label, href } entries to show social links in the footer.
   socialLinks: [],
 };
