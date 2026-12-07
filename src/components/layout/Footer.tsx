@@ -11,7 +11,11 @@ import { DISCLAIMER, SITE_CONFIG } from "@/constants/site";
 import { UI_LABELS } from "@/constants/ui";
 
 const TITLE_CLASSES =
-  "mt-1.5 mb-5 text-caption font-semibold tracking-footer text-heading uppercase";
+  "self-center text-caption font-semibold tracking-footer text-heading uppercase lg:text-center";
+
+// On large screens every column shares the same two rows (heading, content).
+const COLUMN_CLASSES =
+  "grid content-start gap-y-6 lg:row-span-2 lg:grid-rows-subgrid lg:gap-y-8";
 
 export function Footer() {
   const contactLinks = [
@@ -22,14 +26,16 @@ export function Footer() {
 
   return (
     <footer className="border-t-5 border-accent bg-white pt-22.5">
-      <Container className="grid gap-15 pb-15 md:grid-cols-2 lg:flex lg:justify-between lg:gap-10">
-        <div className="md:col-span-2">
-          <Logo />
-          <p className="mt-6.5 max-w-about text-small">{SITE_CONFIG.description}</p>
+      <Container className="grid gap-15 pb-15 lg:grid-cols-[repeat(3,auto)] lg:justify-between lg:gap-x-10 lg:gap-y-0">
+        <div className={COLUMN_CLASSES}>
+          <div className="self-center lg:justify-self-center">
+            <Logo />
+          </div>
+          <p className="max-w-about text-small">{SITE_CONFIG.description}</p>
         </div>
-        <div className="md:col-span-2">
-          <h2 className={`${TITLE_CLASSES} text-center`}>{FOOTER_CONTENT.servicesTitle}</h2>
-          <ul className="grid grid-flow-col grid-cols-2 grid-rows-[repeat(5,auto)] gap-x-6 gap-y-2.5 pb-3.5 text-small">
+        <div className={COLUMN_CLASSES}>
+          <h2 className={TITLE_CLASSES}>{FOOTER_CONTENT.servicesTitle}</h2>
+          <ul className="grid grid-flow-col grid-cols-2 grid-rows-[repeat(5,auto)] gap-x-6 gap-y-2.5 self-start text-small">
             {SERVICES.map((service) => (
               <li key={service.slug}>
                 <Link
@@ -42,9 +48,9 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className={COLUMN_CLASSES}>
           <h2 className={TITLE_CLASSES}>{FOOTER_CONTENT.contactTitle}</h2>
-          <address className="space-y-2.5 pb-3.5 text-small not-italic">
+          <address className="space-y-2.5 self-start text-small not-italic">
             <p>{CONTACT_INFO.address}</p>
             {contactLinks.map((link) => (
               <a

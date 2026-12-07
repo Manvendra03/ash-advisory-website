@@ -14,7 +14,6 @@ export const MAIN_NAV: readonly NavItem[] = [
         label: service.name,
         href: ROUTES.serviceDetail(service.slug),
       })),
-      { label: "All Services", href: ROUTES.SERVICES },
     ],
   },
   { label: "About", href: ROUTES.ABOUT },

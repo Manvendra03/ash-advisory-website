@@ -23,13 +23,15 @@ const bannerVariants = cva(
 );
 
 interface PageBannerProps extends BannerContent, VariantProps<typeof bannerVariants> {
-  breadcrumbs: readonly Breadcrumb[];
+  breadcrumbs?: readonly Breadcrumb[];
   /** Buttons rendered below the lead text. */
   actions?: ReactNode;
   /** Right-hand column (dark banner). */
   aside?: ReactNode;
   /** Photo behind the text, tinted navy. Use with the dark banner. */
   backgroundImage?: ImageAsset;
+  /** About half the height: tighter spacing and a smaller title. Use with the dark banner. */
+  compact?: boolean;
 }
 
 export function PageBanner({
@@ -41,11 +43,12 @@ export function PageBanner({
   actions,
   aside,
   backgroundImage,
+  compact = false,
 }: PageBannerProps) {
   const isDark = variant === "dark";
 
   return (
-    <div className={bannerVariants({ variant })}>
+    <div className={cn(bannerVariants({ variant }), compact && "py-14 lg:py-20.5")}>
       {backgroundImage && (
         <>
           <Image
@@ -66,18 +69,24 @@ export function PageBanner({
         className={cn("relative z-10", aside && "grid items-center gap-15 lg:grid-cols-banner")}
       >
         <div>
-          <Breadcrumbs
-            items={breadcrumbs}
-            tone={isDark ? "dark" : "light"}
-            className={isDark ? "mb-11.5" : "mb-10"}
-          />
-          <Eyebrow tone={isDark ? "gold" : "blue"}>{eyebrow}</Eyebrow>
+          {breadcrumbs && (
+            <Breadcrumbs
+              items={breadcrumbs}
+              tone={isDark ? "dark" : "light"}
+              className={isDark ? "mb-11.5" : "mb-10"}
+            />
+          )}
+          <Eyebrow tone={isDark ? "gold" : "blue"} className={cn(compact && "mb-1")}>
+            {eyebrow}
+          </Eyebrow>
           <h1
             className={cn(
               "font-bold",
-              isDark
-                ? "mt-1 mb-8 text-display tracking-display text-white"
-                : "text-h1 tracking-title",
+              compact
+                ? "mb-2 text-h1 tracking-title text-white"
+                : isDark
+                  ? "mt-1 mb-8 text-display tracking-display text-white"
+                  : "text-h1 tracking-title",
             )}
           >
             {title}

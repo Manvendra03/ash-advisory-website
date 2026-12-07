@@ -13,10 +13,9 @@ export const SITE_CONFIG: SiteConfig = {
   city: CITY,
   country: "India",
   locale: "en-IN",
-  description: `Founded in ${FOUNDED_YEAR}, ${FIRM_NAME} is a chartered accountancy firm based in ${CITY}, helping clients with tax, GST, registrations and compliance — with integrity and care.`,
+  description: `At ${FIRM_NAME}, we believe entrepreneurs should spend their energy building businesses, not decoding regulations. Our team simplifies compliance end to end: GST, income tax, company law and more. You get timely, accurate filings and clear advice, without the paperwork stress.`,
   copyright: `© ${new Date().getFullYear()} ${FIRM_NAME}. All Rights Reserved.`,
   logoPath: null,
 };
 
-export const DISCLAIMER =
-  "The information on this website is provided on request and is for general information only. It is not intended as a solicitation or advertisement.";
+export const DISCLAIMER = `${FIRM_NAME} is a private entity providing legal tech process facilitation. Registrations are issued solely by the respective Government authorities. The content on this website is for general informational purposes only and does NOT constitute legal, tax, accounting, secretarial or professional advice. ${FIRM_NAME} is NOT a law firm, CA firm, CS firm, trademark agent, or representative of any government authority, and does not solicit or advertise professional services. Any services requiring statutory representation are to be performed only by independent, qualified professionals as per applicable law. No assurance or guarantee is given for timelines, approvals or registrations, which are subject to the discretion of the relevant Government authorities. Please visit Disclaimer page for more details.`;
