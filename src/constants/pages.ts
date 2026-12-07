@@ -7,7 +7,6 @@ export const BREADCRUMB_LABELS = {
   about: "About",
   aboutUs: "About Us",
   services: "Services",
-  contact: "Contact",
 } as const;
 
 export const SERVICES_PAGE = {
@@ -53,11 +52,11 @@ export const SERVICE_DETAIL = {
 };
 
 export const CONTACT_PAGE = {
-  banner: { eyebrow: "Let's Talk", title: "Speak With Our Experts." },
+  infoTitle: "Speak to Experts",
   form: { eyebrow: "Get In Touch", title: "Fill The Form Below" },
   info: { email: "Email:", phone: "Phone:", address: "Address:" },
 } as const satisfies {
-  banner: BannerContent;
+  infoTitle: string;
   form: HeadingContent;
   info: Record<string, string>;
 };

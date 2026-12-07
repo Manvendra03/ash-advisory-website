@@ -175,6 +175,14 @@
     ),
     linear-gradient(var(--color-surface-dark), var(--color-surface-dark));
   --gradient-service-box: linear-gradient(150deg, #d6e2ff 0%, #e6eeff 50%, #f7f9ff 100%);
+  /* Calm brand-blue wash behind the contact page content. */
+  --gradient-contact-page:
+    radial-gradient(
+      ellipse 70% 80% at 100% 0%,
+      color-mix(in srgb, var(--color-blue) 18%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(160deg, #fff 0%, var(--color-blue-soft) 55%, #cbd6f8 100%);
   --gradient-info-card: linear-gradient(
     160deg,
     var(--color-primary) 0%,

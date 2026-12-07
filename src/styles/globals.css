@@ -73,6 +73,10 @@
   background-image: var(--gradient-service-box);
 }
 
+@utility bg-contact-page {
+  background-image: var(--gradient-contact-page);
+}
+
 @utility bg-info-card {
   background-image: var(--gradient-info-card);
 }

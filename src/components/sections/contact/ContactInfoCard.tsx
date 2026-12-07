@@ -21,26 +21,31 @@ const ROWS = [
 
 export function ContactInfoCard() {
   return (
-    <div className="relative flex h-full flex-col justify-center gap-8.5 overflow-hidden rounded-panel bg-info-card px-7 py-11 after:absolute after:-right-12.5 after:-bottom-12.5 after:size-47.5 after:rounded-full after:bg-accent md:px-12.5 md:py-15 lg:min-h-140">
-      {ROWS.map(({ icon: Icon, title, value, href }) => (
-        <div key={title} className="relative z-10 flex items-start gap-5.5">
-          <span className="grid size-15.5 shrink-0 place-items-center rounded-full bg-white text-primary">
-            <Icon className="size-6" aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <h2 className="mb-0.5 text-title-sm text-white">{title}</h2>
-            <p className="text-ui leading-copy wrap-anywhere text-on-dark">
-              {href ? (
-                <a href={href} className="transition-colors hover:text-accent">
-                  {value}
-                </a>
-              ) : (
-                value
-              )}
-            </p>
+    <div className="relative flex h-full flex-col gap-8.5 overflow-hidden rounded-panel bg-info-card px-7 py-11 after:absolute after:-right-12.5 after:-bottom-12.5 after:size-47.5 after:rounded-full after:bg-accent md:px-12.5 md:py-15 lg:min-h-140">
+      <h1 className="relative z-10 text-h2 font-bold tracking-title text-white">
+        {CONTACT_PAGE.infoTitle}
+      </h1>
+      <div className="my-auto flex flex-col gap-8.5">
+        {ROWS.map(({ icon: Icon, title, value, href }) => (
+          <div key={title} className="relative z-10 flex items-start gap-5.5">
+            <span className="grid size-15.5 shrink-0 place-items-center rounded-full bg-white text-primary">
+              <Icon className="size-6" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <h2 className="mb-0.5 text-title-sm text-white">{title}</h2>
+              <p className="text-ui leading-copy wrap-anywhere text-on-dark">
+                {href ? (
+                  <a href={href} className="transition-colors hover:text-accent">
+                    {value}
+                  </a>
+                ) : (
+                  value
+                )}
+              </p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

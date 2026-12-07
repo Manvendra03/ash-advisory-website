@@ -9,5 +9,4 @@ export const IMAGES = {
   },
   // Decorative: sits behind the banner text, so it needs no description.
   aboutBanner: { src: "/images/about-banner.jpg", alt: "" },
-  contactBanner: { src: "/images/contact-banner.jpg", alt: "" },
 } as const satisfies Record<string, ImageAsset>;
