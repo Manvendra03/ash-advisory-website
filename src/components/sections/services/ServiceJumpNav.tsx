@@ -6,7 +6,7 @@ interface ServiceJumpNavProps {
   links: readonly { id: string; label: string }[];
 }
 
-/** Boxed in-page links shown on the right of a service page banner. */
+/** Boxed in-page links shown on the right of the services page banner. */
 export function ServiceJumpNav({ title, links }: ServiceJumpNavProps) {
   return (
     <nav

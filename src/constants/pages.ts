@@ -26,10 +26,10 @@ export const SERVICES_PAGE = {
 } as const satisfies { banner: BannerContent; jumpNavLabel: string; cta: CtaContent };
 
 export const SERVICE_DETAIL = {
-  bannerCtaLabel: "Contact Us",
   enquireLabel: "Enquire Now",
   itemsNavLabel: "Services in this group",
   eyebrow: "Our Services",
+  form: { title: "Get In Touch", text: "Share your details and our team will call you back." },
   list: { eyebrow: "What's Included", title: "Services We Offer" },
   learnMoreLabel: "Learn More",
   moreItemsSuffix: "more",
@@ -41,10 +41,10 @@ export const SERVICE_DETAIL = {
     href: ROUTES.CONTACT,
   },
 } as const satisfies {
-  bannerCtaLabel: string;
   enquireLabel: string;
   itemsNavLabel: string;
   eyebrow: string;
+  form: { title: string; text: string };
   list: HeadingContent;
   learnMoreLabel: string;
   moreItemsSuffix: string;

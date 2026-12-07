@@ -18,7 +18,12 @@ import { cn, digitsOnly } from "@/lib/utils";
 import type { ContactFormValues } from "@/lib/validation/contactSchema";
 import type { SelectOption } from "@/types";
 
-export function ContactForm() {
+interface ContactFormProps {
+  /** Shorter fields, full-width dropdowns and submit button, for narrow containers. */
+  compact?: boolean;
+}
+
+export function ContactForm({ compact = false }: ContactFormProps) {
   const { form, status, handleSubmit } = useContactForm();
   const { errors, isSubmitting } = form.formState;
   const [selectedCallTime, selectedService] = useWatch({
@@ -52,7 +57,7 @@ export function ContactForm() {
   ) => ({
     ...fieldProps(name),
     as: "select" as const,
-    className: cn(!selectedValue && "text-body"),
+    className: cn(compact && "py-3", !selectedValue && "text-body"),
     children: (
       <>
         <option value="">{FORM_FIELDS[name].placeholder}</option>
@@ -65,19 +70,24 @@ export function ContactForm() {
     ),
   });
 
+  const selectWrapperClassName = cn(compact && "md:col-span-2");
+  const controlClassName = cn(compact && "py-3");
+
   return (
     <>
       <FormStatusBanner status={status} />
       <form onSubmit={handleSubmit} noValidate>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className={cn("grid md:grid-cols-2", compact ? "gap-3" : "gap-5")}>
           <FormField
             {...fieldProps("name")}
+            className={controlClassName}
             placeholder={FORM_FIELDS.name.placeholder}
             autoComplete="name"
             required
           />
           <FormField
             {...phoneFieldProps()}
+            className={controlClassName}
             type="tel"
             inputMode="numeric"
             maxLength={FORM_RULES.phoneLength}
@@ -85,10 +95,17 @@ export function ContactForm() {
             autoComplete="tel-national"
             required
           />
-          <FormField {...selectProps("callTime", selectedCallTime, CALL_TIME_OPTIONS)} />
-          <FormField {...selectProps("service", selectedService, SERVICE_OPTIONS)} />
+          <FormField
+            {...selectProps("callTime", selectedCallTime, CALL_TIME_OPTIONS)}
+            wrapperClassName={selectWrapperClassName}
+          />
+          <FormField
+            {...selectProps("service", selectedService, SERVICE_OPTIONS)}
+            wrapperClassName={selectWrapperClassName}
+          />
           <FormField
             {...fieldProps("message")}
+            className={cn(compact && "min-h-24 py-3")}
             as="textarea"
             placeholder={FORM_FIELDS.message.placeholder}
             wrapperClassName="md:col-span-2"
@@ -99,7 +116,12 @@ export function ContactForm() {
         <div className="hidden" aria-hidden="true">
           <FormField {...fieldProps("website")} tabIndex={-1} autoComplete="off" />
         </div>
-        <Button type="submit" withArrowCircle disabled={isSubmitting} className="mt-6.5">
+        <Button
+          type="submit"
+          withArrowCircle
+          disabled={isSubmitting}
+          className={cn(compact ? "mt-4 w-full" : "mt-6.5")}
+        >
           {isSubmitting ? FORM_MESSAGES.submitting : FORM_MESSAGES.submit}
         </Button>
       </form>

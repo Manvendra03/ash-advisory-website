@@ -60,7 +60,7 @@ export function FormField(props: FormFieldProps) {
         <textarea
           {...textareaProps}
           {...shared}
-          className={cn(shared.className, "min-h-40 resize-y")}
+          className={cn("min-h-40 resize-y", shared.className)}
         />
       );
     }
