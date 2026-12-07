@@ -18,7 +18,7 @@ export function IndustriesSection() {
               <FadeIn delay={index % 4}>
                 <div
                   title={label}
-                  className="group relative grid h-37.5 place-items-center rounded-card border border-line-soft bg-white text-primary transition-all hover:-translate-y-1.25 hover:shadow-tile-hover"
+                  className="group relative grid h-37.5 place-items-center rounded-card border border-line-soft bg-primary-soft text-primary transition-all hover:-translate-y-1.25 hover:shadow-tile-hover"
                 >
                   <Icon className="size-15.5 transition-transform group-hover:-translate-y-2.5" />
                   <span className="absolute inset-x-1 bottom-3.5 translate-y-1.5 text-center text-caption font-medium text-heading opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">

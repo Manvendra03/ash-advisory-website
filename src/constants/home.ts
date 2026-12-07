@@ -5,7 +5,7 @@ export const HOME_HERO = {
   title: "Your",
   titleHighlight: "Growth Partner",
   excludedServiceSlugs: ["business-registration-license", "certificates"],
-  disclaimer: `${SITE_CONFIG.name} is providing professional advisory and process facilitation. Registrations and approvals are issued solely by the relevant authorities.`,
+  disclaimer: `${SITE_CONFIG.name} is providing professional advisory and process facilitation. Registrations and approvals are issued solely by the relevant authorities.This is not a government website`,
   text: "We help businesses, professionals and families stay compliant, plan with confidence and make better financial decisions.",
   primaryCta: { label: "Let's Talk", href: ROUTES.CONTACT },
   secondaryCta: { label: "Our Services", href: ROUTES.SERVICES },

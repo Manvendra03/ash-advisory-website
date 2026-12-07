@@ -18,9 +18,9 @@ export const CALL_TIME_OPTIONS: readonly SelectOption[] = [
 export const FORM_FIELDS = {
   name: { label: "Full name", placeholder: "Name *" },
   phone: { label: "Phone number", placeholder: "Phone Number *" },
-  callTime: { label: "Preferred time to call", placeholder: "Preferred Time to Call *" },
-  service: { label: "Service required", placeholder: "Service Required *" },
-  message: { label: "Message", placeholder: "Your Message Here *" },
+  callTime: { label: "Preferred time to call", placeholder: "Preferred Time to Call" },
+  service: { label: "Service required", placeholder: "Service Required" },
+  message: { label: "Message", placeholder: "Your Message Here" },
   website: { label: "Leave this field empty", placeholder: "" },
 } as const;
 
@@ -28,7 +28,6 @@ export const FORM_RULES = {
   nameMinLength: 2,
   phoneLength: 10,
   phonePattern: /^[6-9]\d{9}$/,
-  messageMinLength: 10,
   shortTextMaxLength: 150,
   messageMaxLength: 5000,
 } as const;
@@ -36,9 +35,6 @@ export const FORM_RULES = {
 export const FORM_MESSAGES = {
   name: "Please enter your full name.",
   phone: "Please enter a valid 10-digit mobile number.",
-  callTime: "Please select a preferred time to call.",
-  service: "Please select a service.",
-  message: `Please enter a message (at least ${FORM_RULES.messageMinLength} characters).`,
   tooLong: "This entry is too long.",
   successTitle: "Thank you!",
   success: "Your message has been received. Our team will get back to you shortly.",

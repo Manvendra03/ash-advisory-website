@@ -52,7 +52,6 @@ export function ContactForm() {
   ) => ({
     ...fieldProps(name),
     as: "select" as const,
-    required: true,
     className: cn(!selectedValue && "text-body"),
     children: (
       <>
@@ -93,7 +92,7 @@ export function ContactForm() {
             as="textarea"
             placeholder={FORM_FIELDS.message.placeholder}
             wrapperClassName="md:col-span-2"
-            required
+            maxLength={FORM_RULES.messageMaxLength}
           />
         </div>
         {/* Honeypot: kept out of sight and out of the tab order. */}

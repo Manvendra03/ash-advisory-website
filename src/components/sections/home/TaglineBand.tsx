@@ -49,14 +49,11 @@ export function TaglineBand() {
           </div>
 
           <ul className="grid w-full flex-1 gap-6 sm:grid-cols-3 lg:gap-0">
-            {PILLARS.map(({ word, note, tone }, i) => (
+            {PILLARS.map(({ word, note, tone }) => (
               <li
                 key={word}
                 className="text-center sm:text-left lg:px-8 lg:first:pl-0 lg:not-first:border-l lg:not-first:border-white/15"
               >
-                <span className="mb-2 block text-sm font-semibold tracking-widest text-white/50">
-                  0{i + 1}
-                </span>
                 <span
                   className={`block text-[clamp(1.75rem,3.2vw,2.75rem)] leading-tight font-bold tracking-tight ${tone}`}
                 >
