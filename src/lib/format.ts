@@ -1,3 +1,5 @@
+import type { PostalAddress } from "@/types";
+
 /** Removes the [SQUARE BRACKETS] that mark placeholders, for use inside URLs. */
 export function stripPlaceholderBrackets(value: string): string {
   return value.replace(/[[\]]/g, "");
@@ -21,4 +23,16 @@ export function toAnchorId(title: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+export function formatAddress({
+  street,
+  locality,
+  district,
+  region,
+  postalCode,
+}: PostalAddress): string {
+  const parts = [street, locality, district && `Dist. ${district}`, region, "India"];
+  const line = parts.filter(Boolean).join(", ");
+  return postalCode ? `${line} – ${postalCode}` : line;
 }

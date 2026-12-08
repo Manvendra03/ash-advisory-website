@@ -1,14 +1,14 @@
+import { MapPin } from "lucide-react";
 import Link from "next/link";
 
 import { Logo } from "@/components/layout/Logo";
 import { Container } from "@/components/ui/Container";
 import { CONTACT_INFO } from "@/constants/contact";
-import { FOOTER_LINKS } from "@/constants/navigation";
 import { FOOTER_CONTENT } from "@/constants/pages";
 import { ROUTES } from "@/constants/routes";
 import { SERVICES } from "@/constants/services";
 import { DISCLAIMER, SITE_CONFIG } from "@/constants/site";
-import { UI_LABELS } from "@/constants/ui";
+import { formatAddress } from "@/lib/format";
 
 const TITLE_CLASSES =
   "self-center text-caption font-semibold tracking-footer text-heading uppercase lg:text-center";
@@ -50,8 +50,14 @@ export function Footer() {
         </div>
         <div className={COLUMN_CLASSES}>
           <h2 className={TITLE_CLASSES}>{FOOTER_CONTENT.contactTitle}</h2>
-          <address className="space-y-2.5 self-start text-small not-italic">
-            <p>{CONTACT_INFO.address}</p>
+          <address className="max-w-about space-y-2.5 self-start text-small not-italic">
+            {CONTACT_INFO.addresses.map((address) => (
+              <p key={address.street} className="flex items-start gap-2">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span>{formatAddress(address)}</span>
+              </p>
+            ))}
+            <p>{CONTACT_INFO.officeHours}</p>
             {contactLinks.map((link) => (
               <a
                 key={link.href}
@@ -67,23 +73,21 @@ export function Footer() {
       <Container>
         <p className="pb-7 text-caption">{DISCLAIMER}</p>
       </Container>
-      <div className="border-t border-line py-6">
+      {/* Extra bottom space keeps this row clear of the floating buttons. */}
+      <div className="border-t border-line pt-6 pb-22 2xl:pb-6">
         <Container className="flex flex-wrap justify-between gap-3 text-caption">
+          <p>
+            Designed &amp; Engineered by{" "}
+            <a
+              href="https://www.tricortexsolutions.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-heading transition-colors hover:text-primary"
+            >
+              Tricortex Solutions
+            </a>
+          </p>
           <p>{SITE_CONFIG.copyright}</p>
-          <nav aria-label={UI_LABELS.footerNavigation}>
-            <ul className="flex">
-              {FOOTER_LINKS.map((link) => (
-                <li
-                  key={link.href}
-                  className="not-first:before:mx-2 not-first:before:content-['·']"
-                >
-                  <Link href={link.href} className="transition-colors hover:text-primary">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </Container>
       </div>
     </footer>

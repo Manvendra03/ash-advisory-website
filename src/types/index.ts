@@ -22,12 +22,20 @@ export interface SocialLink {
   href: string;
 }
 
+export interface PostalAddress {
+  street: string;
+  locality: string;
+  district?: string;
+  region: string;
+  postalCode?: string;
+}
+
 export interface ContactInfo {
   phoneDisplay: string;
   phoneHref: string;
   email: string;
   emailHref: string;
-  address: string;
+  addresses: readonly PostalAddress[];
   officeHours: string;
   whatsappNumber: string;
   whatsappHref: string;

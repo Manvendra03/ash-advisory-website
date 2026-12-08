@@ -54,7 +54,7 @@ export const SERVICE_DETAIL = {
 export const CONTACT_PAGE = {
   infoTitle: "Speak to Experts",
   form: { eyebrow: "Get In Touch", title: "Fill The Form Below" },
-  info: { email: "Email:", phone: "Phone:", address: "Address:" },
+  info: { email: "Email:", phone: "Phone:", address: "Address:", hours: "Office Hours:" },
 } as const satisfies {
   infoTitle: string;
   form: HeadingContent;

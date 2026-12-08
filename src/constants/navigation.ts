@@ -20,9 +20,4 @@ export const MAIN_NAV: readonly NavItem[] = [
   { label: "Contact Us", href: ROUTES.CONTACT },
 ];
 
-export const FOOTER_LINKS: readonly LinkItem[] = [
-  { label: "Home", href: ROUTES.HOME },
-  { label: "About Us", href: ROUTES.ABOUT },
-];
-
 export const HEADER_CTA: LinkItem = { label: "Book a Call now", href: CONTACT_INFO.phoneHref };

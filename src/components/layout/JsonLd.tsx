@@ -15,12 +15,14 @@ export function JsonLd() {
     url: BASE_URL,
     telephone: CONTACT_INFO.phoneHref.replace("tel:", ""),
     email: stripPlaceholderBrackets(CONTACT_INFO.email),
-    address: {
+    address: CONTACT_INFO.addresses.map(({ street, locality, region, postalCode }) => ({
       "@type": "PostalAddress",
-      streetAddress: CONTACT_INFO.address,
-      addressLocality: SITE_CONFIG.city,
+      streetAddress: street,
+      addressLocality: locality,
+      addressRegion: region,
+      postalCode,
       addressCountry: "IN",
-    },
+    })),
     knowsAbout: SERVICES.map((service) => service.name),
   };
 

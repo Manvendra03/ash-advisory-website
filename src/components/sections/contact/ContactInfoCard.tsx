@@ -1,7 +1,8 @@
-import { AtSign, Crosshair, Phone } from "lucide-react";
+import { AtSign, Clock, MapPin, Phone } from "lucide-react";
 
 import { CONTACT_INFO } from "@/constants/contact";
 import { CONTACT_PAGE } from "@/constants/pages";
+import { formatAddress } from "@/lib/format";
 
 const ROWS = [
   {
@@ -16,7 +17,16 @@ const ROWS = [
     value: CONTACT_INFO.phoneDisplay,
     href: CONTACT_INFO.phoneHref,
   },
-  { icon: Crosshair, title: CONTACT_PAGE.info.address, value: CONTACT_INFO.address },
+  {
+    icon: MapPin,
+    title: CONTACT_PAGE.info.address,
+    value: CONTACT_INFO.addresses.map((address) => (
+      <span key={address.street} className="block not-first:mt-2">
+        {formatAddress(address)}
+      </span>
+    )),
+  },
+  { icon: Clock, title: CONTACT_PAGE.info.hours, value: CONTACT_INFO.officeHours },
 ];
 
 export function ContactInfoCard() {

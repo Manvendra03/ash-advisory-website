@@ -1,8 +1,8 @@
 import type { SiteConfig } from "@/types";
 
 const FIRM_NAME = "Asht Advisory";
-const FOUNDED_YEAR = "[YEAR]";
-const CITY = "[CITY]";
+const FOUNDED_YEAR = "2026";
+const CITY = "Indore";
 
 export const SITE_CONFIG: SiteConfig = {
   name: FIRM_NAME,

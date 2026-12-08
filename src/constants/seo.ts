@@ -3,7 +3,7 @@ import type { PageSeo, SeoConfig } from "@/types";
 import { SITE_CONFIG } from "./site";
 
 export const SEO_CONFIG: SeoConfig = {
-  baseUrl: "[https://www.ashtadvisory.in]",
+  baseUrl: "https://www.ashtadvisory.in",
   defaultTitle: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
   titleTemplate: `%s | ${SITE_CONFIG.name}`,
   description: `${SITE_CONFIG.name} (${SITE_CONFIG.brandText}) is a firm of Chartered Accountants offering income tax and accounting, GST, company registration, trademark, startup, MCA compliance, import-export, licensing, certification and consulting services in ${SITE_CONFIG.city}, ${SITE_CONFIG.country}.`,

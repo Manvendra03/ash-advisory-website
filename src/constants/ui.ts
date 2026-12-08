@@ -1,7 +1,6 @@
 export const UI_LABELS = {
   mainNavigation: "Main navigation",
   mobileNavigation: "Mobile navigation",
-  footerNavigation: "Footer navigation",
   breadcrumb: "Breadcrumb",
   openMenu: "Open menu",
   closeMenu: "Close menu",
