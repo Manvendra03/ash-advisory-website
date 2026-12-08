@@ -17,13 +17,17 @@ npm run typecheck  # route types + tsc
 npm run format     # Prettier
 ```
 
-## Before going live: connect the contact form
+## Enquiry emails
 
-`src/app/api/contact/route.ts` validates each enquiry and returns success, but **does not send or
-store it**. Visitors will see "Your message has been received" while nothing reaches you. Connect an
-email service at the `TODO` (for example Resend or SMTP), return an error status if sending fails,
-and keep API keys in environment variables. Consider adding rate limiting: the honeypot stops only
-simple bots.
+The contact form and the "Call Me Back" popup email each enquiry through Gmail SMTP
+(`src/lib/mail.ts`). Copy `.env.example` to `.env.local` and fill in:
+
+- `SMTP_USER`: the Gmail address that sends the emails.
+- `SMTP_PASS`: a Google [App Password](https://myaccount.google.com/apppasswords) (needs 2-Step Verification).
+- `ENQUIRY_TO`: where enquiries arrive; defaults to `SMTP_USER`.
+
+Restart the dev server after changing them. Without them, both forms show an error. Enquiries are
+not stored anywhere else. Consider adding rate limiting: the honeypot stops only simple bots.
 
 ## How to update content
 
@@ -99,5 +103,5 @@ Also have the final copy reviewed against current ICAI advertising guidelines.
 2. Import it at vercel.com/new. If the repository root is the parent folder, set **Root Directory**
    to `asht-advisory`.
 3. The Next.js preset needs no extra configuration. Choose Node.js 22.
-4. Add environment variables for your email service.
+4. Add `SMTP_USER`, `SMTP_PASS` and `ENQUIRY_TO` as environment variables.
 5. Set the real domain in `seo.ts`, then add it under **Settings → Domains**.

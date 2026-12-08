@@ -17,6 +17,7 @@ export function CallbackButton() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
 
@@ -35,7 +36,7 @@ export function CallbackButton() {
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    const result = callbackSchema.safeParse({ name, phone });
+    const result = callbackSchema.safeParse({ name, phone, website });
     if (!result.success) {
       const next: Errors = {};
       for (const issue of result.error.issues) {
@@ -67,7 +68,7 @@ export function CallbackButton() {
       <button
         type="button"
         onClick={open}
-        className="fixed right-5.5 bottom-5.5 z-30 inline-flex items-center gap-2.5 rounded-full border-0 bg-heading outline-none focus:outline-none focus-visible:outline-none px-5 py-3 text-[13px] font-semibold text-white shadow-to-top transition-transform hover:scale-105"
+        className="fixed right-5.5 bottom-5.5 z-30 inline-flex items-center gap-2.5 rounded-full border-0 bg-heading px-5 py-3 text-[13px] font-semibold text-white shadow-to-top transition-transform outline-none hover:scale-105 focus:outline-none focus-visible:outline-none"
       >
         <Phone className="size-4" aria-hidden="true" />
         Call Me Back
@@ -111,7 +112,9 @@ export function CallbackButton() {
                   autoComplete="name"
                   className={inputClass}
                 />
-                {errors.name && <p className="mt-1.5 pl-1 text-xs text-error-text">{errors.name}</p>}
+                {errors.name && (
+                  <p className="mt-1.5 pl-1 text-xs text-error-text">{errors.name}</p>
+                )}
               </div>
               <div>
                 <input
@@ -126,8 +129,20 @@ export function CallbackButton() {
                   autoComplete="tel-national"
                   className={inputClass}
                 />
-                {errors.phone && <p className="mt-1.5 pl-1 text-xs text-error-text">{errors.phone}</p>}
+                {errors.phone && (
+                  <p className="mt-1.5 pl-1 text-xs text-error-text">{errors.phone}</p>
+                )}
               </div>
+              {/* Honeypot: kept out of sight and out of the tab order. */}
+              <input
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               {status === "failure" && (
                 <p role="alert" className="text-xs text-error-text">
                   Something went wrong. Please try again.
