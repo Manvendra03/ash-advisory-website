@@ -130,7 +130,7 @@
   --spacing-section: 6.25rem; /* 100px */
   --spacing-section-sm: 4.375rem; /* 70px */
   --spacing-header: 6rem; /* 84px at the 14px desktop root */
-  --spacing-header-sm: 5.25rem; /* 84px */
+  --spacing-header-sm: 8rem; /* 128px: logo row + search row */
 
   /* ---------- Breakpoints ---------- */
   --breakpoint-md: 43.75rem; /* 700px */

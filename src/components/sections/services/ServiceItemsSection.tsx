@@ -21,7 +21,7 @@ export function ServiceItemsSection({ service }: { service: Service }) {
         <CardGrid>
           {service.items.map((item, index) => (
             <FadeIn key={item.title} delay={index % 3}>
-              <Card id={toAnchorId(item.title)} className="scroll-mt-32">
+              <Card id={toAnchorId(item.title)} className="scroll-mt-40 md:scroll-mt-32">
                 <IconBadge icon={service.icon} size="sm" className="mb-5" />
                 <h3 className="mb-2.5 text-title">{item.title}</h3>
                 <p className="grow text-copy">{item.description}</p>

@@ -37,6 +37,8 @@ export interface ContactInfo {
 export interface ServiceItem {
   title: string;
   description: string;
+  /** Other names people search by. Used only for matching, never displayed. */
+  keywords?: readonly string[];
 }
 
 export interface Service {
@@ -45,6 +47,8 @@ export interface Service {
   icon: IconComponent;
   summary: string;
   intro: string;
+  /** Other names for the whole service; they match its items too. Never displayed. */
+  keywords?: readonly string[];
   items: readonly ServiceItem[];
 }
 

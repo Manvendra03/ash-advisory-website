@@ -7,6 +7,7 @@ import { useCallback, useRef, useState } from "react";
 import { DesktopNav } from "@/components/layout/DesktopNav";
 import { Logo } from "@/components/layout/Logo";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { SearchBar } from "@/components/layout/SearchBar";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HEADER_CTA } from "@/constants/navigation";
@@ -32,14 +33,18 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <Container className="flex h-header-sm items-center justify-between gap-6 md:h-header">
-          <Logo />
+        {/* Phones: logo and menu on the first row, search on its own row below. */}
+        <Container className="flex h-header-sm max-w-[94rem] flex-wrap content-start items-center justify-between gap-x-4 md:h-header md:flex-nowrap md:content-center md:gap-x-6">
+          <div className="flex h-18 shrink-0 items-center md:h-auto">
+            <Logo compact />
+          </div>
+          <SearchBar className="order-last h-14 basis-full md:order-none md:ml-auto md:h-auto md:max-w-96 md:min-w-0 md:flex-1 md:basis-0" />
           <DesktopNav pathname={pathname} />
           <Button
             href={HEADER_CTA.href}
             variant="accent"
             size="nav"
-            className="hidden rounded-pill px-6 py-2.5 lg:inline-flex"
+            className="hidden h-11 rounded-pill px-6 py-0 text-small lg:inline-flex"
           >
             <Phone className="size-5 fill-current" aria-hidden="true" />
             {HEADER_CTA.label}

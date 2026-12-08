@@ -10,6 +10,15 @@ export const UI_LABELS = {
   skipToContent: "Skip to content",
 } as const;
 
+export const SEARCH_COPY = {
+  clear: "Clear search",
+  title: "Search services",
+  placeholder: "Search services...",
+  results: "Search results",
+  serviceLabel: "Service",
+  empty: "No matching service found. Try a different word.",
+} as const;
+
 export const MOTION = {
   countUpDurationMs: 1800,
   countUpVisibility: 0.5,

@@ -5,9 +5,9 @@ interface LogoMarkProps extends SVGProps<SVGSVGElement> {
 }
 
 /** "AA" monogram placeholder, used until a real logo is supplied. */
-export function LogoMark({ caption, ...props }: LogoMarkProps) {
+export function LogoMark({ caption, viewBox = "0 0 62 62", ...props }: LogoMarkProps) {
   return (
-    <svg viewBox="0 0 62 62" aria-hidden="true" {...props}>
+    <svg viewBox={viewBox} aria-hidden="true" {...props}>
       <text
         x="30"
         y="39"

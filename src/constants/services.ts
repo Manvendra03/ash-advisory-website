@@ -24,23 +24,28 @@ export const SERVICES: readonly Service[] = [
     items: [
       {
         title: "Salary ITR Filing",
+        keywords: ["income tax return"],
         description: "Income tax return preparation and filing for salaried individuals.",
       },
       {
         title: "Business ITR Filing",
+        keywords: ["income tax return"],
         description:
           "Return filing for proprietors, traders and professionals with business income.",
       },
       {
         title: "Company ITR Filing",
+        keywords: ["income tax return"],
         description: "Income tax return filing for private and public companies.",
       },
       {
         title: "Partnership Firm / LLP ITR Filing",
+        keywords: ["income tax return"],
         description: "Return filing for partnership firms and limited liability partnerships.",
       },
       {
         title: "Trust / NGO ITR Filing",
+        keywords: ["income tax return"],
         description: "Return filing for trusts, societies and non-profit organisations.",
       },
       {
@@ -49,14 +54,23 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "Income Tax Advisory",
+        keywords: [
+          "tax planning",
+          "income tax planning",
+          "income planning",
+          "tax planing",
+          "income planing",
+        ],
         description: "Planning your income and investments to manage tax liability within the law.",
       },
       {
         title: "TDS Return Filing",
+        keywords: ["tax deduction"],
         description: "Preparation and filing of periodic TDS returns and related corrections.",
       },
       {
         title: "Accounting & Bookkeeping",
+        keywords: ["book keeping"],
         description: "Maintaining your books, ledgers and financial statements accurately.",
       },
     ],
@@ -78,7 +92,9 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "GSTR 9/9C Filing",
-        description: "Preparation and filing of the GST annual return (GSTR-9) and reconciliation statement (GSTR-9C).",
+        keywords: ["gst audit", "gst 9 9c", "gstr9", "gstr9c"],
+        description:
+          "Preparation and filing of the GST annual return (GSTR-9) and reconciliation statement (GSTR-9C).",
       },
       {
         title: "GST Consulting & Advisory",
@@ -90,8 +106,10 @@ export const SERVICES: readonly Service[] = [
   {
     slug: "startup",
     name: "Startup",
+    keywords: ["start up"],
     icon: Rocket,
-    summary: "Registration, project reports, CMA and projections, funding advisory and consultancy for startups.",
+    summary:
+      "Registration, project reports, CMA and projections, funding advisory and consultancy for startups.",
     intro: "Guidance for founders from the first registration to raising funds.",
     items: [
       {
@@ -105,10 +123,12 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "CMA or Projection Report",
+        keywords: ["loan report"],
         description: "CMA data and financial projections for bank finance.",
       },
       {
         title: "Startup Funding Advisory",
+        keywords: ["grant"],
         description: "Advice on funding options and preparing for lenders or investors.",
       },
       {
@@ -120,12 +140,14 @@ export const SERVICES: readonly Service[] = [
   {
     slug: "company-llp-registration",
     name: "Company / LLP Registration",
+    keywords: ["company incorporation", "llp incorporation"],
     icon: Building2,
     summary: "Incorporation of companies, OPCs, Section 8 entities and LLPs.",
     intro: "We help you choose the right structure and complete your incorporation.",
     items: [
       {
         title: "Private Limited Company (Pvt)",
+        keywords: ["pvt ltd"],
         description:
           "Incorporation of a private limited company with limited liability for its shareholders.",
       },
@@ -139,10 +161,12 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "Foundation / Section 8 Company",
+        keywords: ["foundation", "ngo"],
         description: "Registration of a not-for-profit company under Section 8.",
       },
       {
         title: "Farmer Producer Company",
+        keywords: ["producer company"],
         description: "Incorporation of a company owned by farmers or producer groups.",
       },
       {
@@ -151,6 +175,7 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "Limited Liability Partnership (LLP)",
+        keywords: ["limited partnership"],
         description: "LLP incorporation, including drafting of the LLP agreement.",
       },
     ],
@@ -158,6 +183,7 @@ export const SERVICES: readonly Service[] = [
   {
     slug: "trademark-ip",
     name: "Trademark / IP",
+    keywords: ["trade mark"],
     icon: Copyright,
     summary: "Trademark, copyright and patent registration and protection.",
     intro: "Protect your brand, creative work and inventions.",
@@ -207,6 +233,7 @@ export const SERVICES: readonly Service[] = [
   {
     slug: "mca-compliance",
     name: "MCA Compliance",
+    keywords: ["roc", "roc compliance", "roc filing"],
     icon: ClipboardCheck,
     summary: "Annual filings, changes and closures for companies and LLPs.",
     intro: "Ongoing compliance with the Ministry of Corporate Affairs for companies and LLPs.",
@@ -305,6 +332,7 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "FSSAI Registration",
+        keywords: ["food license"],
         description: "Food safety registration or licence for food businesses.",
       },
       {
@@ -313,10 +341,12 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "12A & 80G Registration",
+        keywords: ["section 8"],
         description: "Income tax registrations for charitable organisations and their donors.",
       },
       {
         title: "Partnership Registration",
+        keywords: ["firm registration"],
         description: "Registering your partnership firm with the Registrar of Firms.",
       },
       {
@@ -333,6 +363,7 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "RERA Registration",
+        keywords: ["real estate"],
         description: "Registration of real estate projects and agents under RERA.",
       },
       {
@@ -345,6 +376,7 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "Professional Tax Registration",
+        keywords: ["pt"],
         description: "Registration for professional tax where your state levies it.",
       },
       {
@@ -366,10 +398,12 @@ export const SERVICES: readonly Service[] = [
     items: [
       {
         title: "Turnover Certificate",
+        keywords: ["to certificate"],
         description: "Certification of business turnover for tenders, banks and other purposes.",
       },
       {
         title: "Net Worth Certificate",
+        keywords: ["networth certificate"],
         description: "Certification of net worth for loans, visas, tenders and similar needs.",
       },
       {
@@ -382,6 +416,7 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "NABL Certified Water Report",
+        keywords: ["water report"],
         description:
           "Assistance in obtaining a water test report from a NABL-accredited laboratory.",
       },
@@ -404,6 +439,7 @@ export const SERVICES: readonly Service[] = [
       },
       {
         title: "Tax Consulting",
+        keywords: ["income tax consulting"],
         description: "Advice on direct and indirect tax questions.",
       },
     ],

@@ -8,10 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <nav
-      aria-label={UI_LABELS.mainNavigation}
-      className="ml-auto hidden whitespace-nowrap lg:block"
-    >
+    <nav aria-label={UI_LABELS.mainNavigation} className="hidden whitespace-nowrap lg:block">
       <ul className="flex items-center gap-1.5">
         {MAIN_NAV.map((item) => {
           const isActive = isNavItemActive(item, pathname);
@@ -24,7 +21,7 @@ export function DesktopNav({ pathname }: { pathname: string }) {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "block px-4 py-8.5 text-ui font-medium transition-colors hover:text-primary",
+                  "block px-4 py-8.5 text-label font-medium transition-colors hover:text-primary",
                   isActive ? "text-primary" : "text-heading",
                 )}
               >

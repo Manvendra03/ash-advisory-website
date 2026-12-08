@@ -14,7 +14,7 @@ export function ServiceCardDetailed({ service }: { service: Service }) {
   const hiddenCount = service.items.length - PREVIEW_COUNT;
 
   return (
-    <Card id={service.slug} className="scroll-mt-32">
+    <Card id={service.slug} className="scroll-mt-40 md:scroll-mt-32">
       <IconBadge icon={service.icon} className="mb-6" />
       <h2 className="mb-2.5 text-title-lg">{service.name}</h2>
       <p className="mb-4.5 text-copy">{service.summary}</p>

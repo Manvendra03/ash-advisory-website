@@ -44,7 +44,7 @@ export function NavDropdown({ item, pathname, isActive }: NavDropdownProps) {
         aria-controls={menuId}
         onClick={handleToggle}
         className={cn(
-          "flex items-center gap-1.5 px-4 py-8.5 text-ui font-medium transition-colors hover:text-primary",
+          "flex items-center gap-1.5 px-4 py-8.5 text-label font-medium transition-colors hover:text-primary",
           isActive ? "text-primary" : "text-heading",
         )}
       >
@@ -67,7 +67,7 @@ export function NavDropdown({ item, pathname, isActive }: NavDropdownProps) {
               href={child.href}
               onClick={() => setIsOpen(false)}
               aria-current={pathname === child.href ? "page" : undefined}
-              className="block rounded-item px-4 py-2.5 text-label text-heading transition-colors hover:bg-bg-soft hover:text-primary aria-[current=page]:bg-bg-soft aria-[current=page]:text-primary"
+              className="block rounded-item px-4 py-2.5 text-small text-heading transition-colors hover:bg-bg-soft hover:text-primary aria-[current=page]:bg-bg-soft aria-[current=page]:text-primary"
             >
               {child.label}
             </Link>
