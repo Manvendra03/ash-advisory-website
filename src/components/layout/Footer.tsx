@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { CalendarDays, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 
 import { Logo } from "@/components/layout/Logo";
@@ -19,9 +19,9 @@ const COLUMN_CLASSES =
 
 export function Footer() {
   const contactLinks = [
-    { label: CONTACT_INFO.phoneDisplay, href: CONTACT_INFO.phoneHref },
-    { label: CONTACT_INFO.email, href: CONTACT_INFO.emailHref },
-    ...CONTACT_INFO.socialLinks,
+    { label: CONTACT_INFO.phoneDisplay, href: CONTACT_INFO.phoneHref, Icon: Phone },
+    { label: CONTACT_INFO.email, href: CONTACT_INFO.emailHref, Icon: Mail },
+    ...CONTACT_INFO.socialLinks.map((link) => ({ ...link, Icon: undefined as LucideIcon | undefined })),
   ];
 
   return (
@@ -57,14 +57,20 @@ export function Footer() {
                 <span>{formatAddress(address)}</span>
               </p>
             ))}
-            <p>{CONTACT_INFO.officeHours}</p>
-            {contactLinks.map((link) => (
+            <p className="flex items-start gap-2">
+              <CalendarDays className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <span>{CONTACT_INFO.officeHours}</span>
+            </p>
+            {contactLinks.map(({ Icon, ...link }) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="block font-medium wrap-anywhere text-heading transition-colors hover:text-primary"
+                className="flex items-start gap-2 font-medium wrap-anywhere text-heading transition-colors hover:text-primary"
               >
-                {link.label}
+                {Icon ? (
+                  <Icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                ) : null}
+                <span>{link.label}</span>
               </a>
             ))}
           </address>

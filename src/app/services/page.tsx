@@ -1,12 +1,11 @@
 import { ServiceCardDetailed } from "@/components/sections/services/ServiceCardDetailed";
-import { ServiceJumpNav } from "@/components/sections/services/ServiceJumpNav";
+import { ServicesBanner } from "@/components/sections/services/ServicesBanner";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { Container } from "@/components/ui/Container";
 import { CtaSection } from "@/components/ui/CtaSection";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { PageBanner } from "@/components/ui/PageBanner";
 import { Section } from "@/components/ui/Section";
-import { BREADCRUMB_LABELS, SERVICES_PAGE } from "@/constants/pages";
+import { SERVICES_PAGE } from "@/constants/pages";
 import { ROUTES } from "@/constants/routes";
 import { PAGE_SEO } from "@/constants/seo";
 import { SERVICES } from "@/constants/services";
@@ -17,20 +16,7 @@ export const metadata = buildMetadata({ ...PAGE_SEO.services, path: ROUTES.SERVI
 export default function ServicesPage() {
   return (
     <>
-      <PageBanner
-        variant="dark"
-        {...SERVICES_PAGE.banner}
-        breadcrumbs={[
-          { label: BREADCRUMB_LABELS.home, href: ROUTES.HOME },
-          { label: BREADCRUMB_LABELS.services },
-        ]}
-        aside={
-          <ServiceJumpNav
-            title={SERVICES_PAGE.jumpNavLabel}
-            links={SERVICES.map(({ slug, name }) => ({ id: slug, label: name }))}
-          />
-        }
-      />
+      <ServicesBanner services={SERVICES} />
       <Section className="md:py-18">
         <Container>
           <CardGrid>
