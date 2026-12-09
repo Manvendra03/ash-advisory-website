@@ -21,7 +21,12 @@ export const SEO_CONFIG: SeoConfig = {
     SITE_CONFIG.brandText,
     SITE_CONFIG.city,
   ],
-  openGraph: { type: "website", locale: "en_IN", siteName: SITE_CONFIG.name },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: SITE_CONFIG.name,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE_CONFIG.name }],
+  },
 };
 
 export const PAGE_SEO = {

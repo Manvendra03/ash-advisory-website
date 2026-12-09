@@ -130,7 +130,12 @@ export interface SeoConfig {
   titleTemplate: string;
   description: string;
   keywords: readonly string[];
-  openGraph: { type: "website"; locale: string; siteName: string };
+  openGraph: {
+    type: "website";
+    locale: string;
+    siteName: string;
+    images: { url: string; width: number; height: number; alt: string }[];
+  };
 }
 
 export interface FormFieldCopy {
